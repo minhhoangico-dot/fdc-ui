@@ -20,6 +20,7 @@ Open this repo in Claude Code and describe the work ("thêm màn hình tra cứu
 - `CLAUDE.md`: house rules for FDC work, loaded automatically.
 - `.claude/skills/atomic-design-system/`: the design-system skill with the FDC brand profile (`references/brands/fdc.md`), used for every UI task.
 - `.claude/agents/design-review.md`: a read-only reviewer that renders the stories, measures them and writes a ranked report with screenshots.
+- `.claude/skills/design/` and `.claude/skills/design-setup/`, with `.claude/agents/ui-designer.md`: the pipeline that builds one product screen out of these components in an app repo (set up once, then build, cover every state, review). They are here so the copy stays whole; the work happens in the app repos.
 
 Use the **Theme** button in the Storybook toolbar to see every component in the clinic (blue) and nursing-home (orange) themes. Start with **Pages › Đặt lịch khám › Toàn bộ quy trình** to walk through the whole booking flow, built only from these parts inside the real clinic header and footer. For staff tools, see **Pages › Nhân viên**: the record list, result entry and review before sending (compact density, mock data). Before building real hoso screens from them, run the staff usability test in [docs/usability-test-v2.4.md](docs/usability-test-v2.4.md) (Vietnamese; 60–75 minutes per person, mock data only).
 
@@ -94,4 +95,4 @@ Then run `npm run release` (every check, the bundle, and `release.json` with the
 | `npm run review:visual` | Every story rendered at 320/390/768/1280 in both themes: no sideways scroll, 44px tap targets, 16px+ text, visible focus, axe |
 | `node scripts/check-design-previews.mjs` | Claude Design previews render without errors |
 
-`npm run check` runs all of these except the visual review. The skill in `.claude/` is copied from [minhhoangico-dot/atomic-design-system](https://github.com/minhhoangico-dot/atomic-design-system); update it with `npm run skill:sync -- <path-to-clone>`.
+`npm run check` runs all of these except the visual review. The skills and agents in `.claude/` are copied from [minhhoangico-dot/atomic-design-system](https://github.com/minhhoangico-dot/atomic-design-system); update them with `npm run skill:sync -- <path-to-clone>`.

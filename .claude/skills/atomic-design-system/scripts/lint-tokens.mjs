@@ -25,7 +25,7 @@ const fi = args.indexOf('--forbid');
 const forbid = fi > -1 ? args.splice(fi, 2)[1].split(',').map((g) => new RegExp(`^${g.trim().replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`)) : [];
 const roots = args.filter((a) => !a.startsWith('--'));
 if (!roots.length) {
-  console.error('Usage: lint-tokens.mjs <dir|file>... [--strict]');
+  console.error("Usage: lint-tokens.mjs <dir|file>... [--strict] [--forbid 'brand-*,ink,ink-*']");
   process.exit(2);
 }
 

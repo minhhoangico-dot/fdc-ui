@@ -77,12 +77,14 @@ Tooling: Changesets (`npx changeset` in each PR) generates `CHANGELOG.md` and ve
 Need on a screen
   └─ Does an existing page/template/organism/molecule/atom cover it? ── yes → use it
         └─ no → Can it be composed from existing parts in the product? ── yes → build a recipe in the product
-              └─ no / used by 2+ screens or products → Proposal
-Proposal (issue): problem, evidence of need (screenshots, 2+ uses), proposed level, why existing parts don't fit
+              └─ no (a new primitive) / used by 2+ screens or products → Proposal
+Proposal (issue): problem, evidence of need (screenshots, 2+ uses), proposed name and level, props, states, why existing parts don't fit
   → Triage (weekly): useful? unique? → accept / redirect to existing / keep as recipe
   → Spec: tokens only, all states, content rules, a11y pattern
   → Build as alpha with stories + tests → Review against Definition of Done → beta → stable
 ```
+**From a product repo.** A recipe composes existing parts and may live in the product. A new primitive may not: a product that writes its own skeleton or toast has started a second system. Draft the Proposal from `assets/component-request.template.md`, show it to the system's owner before filing it in the system's repository, and until it lands use the closest existing component with a `TODO` at the gap that links the issue. Triage may still answer "keep as a recipe"; the product then removes the TODO.
+
 GOV.UK criteria: **useful** (evidence many teams need it) and **unique** (doesn't duplicate) to accept; **usable** (tested with real users including disabled users), **consistent** (reuses styles and patterns), **versatile** (works across contexts and devices) to publish.
 
 **Guidelines follow the same rule as components.** The system's guide holds principles and component rules that every product shares. One product's workflow (its record states, list groups, counts, who sends what, the exact words on its screens) lives in that product's documentation, even when the system's sample pages show it. Test each rule: would a second product use it unchanged? If yes, it goes in the guide, written as a principle with the product's words as an example ("never offer to resend when the outcome is unknown", not the ten states of one app). If not, it goes in the product. Review feedback on a sample page is sorted the same way before it is written down: most of it belongs to the product. Why: every rule in the guide binds products that do not exist yet, and every change to it costs a release.

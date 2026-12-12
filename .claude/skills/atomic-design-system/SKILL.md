@@ -1,6 +1,6 @@
 ---
 name: atomic-design-system
-description: Builds, extends, and audits UI design systems using Brad Frost's atomic design (design tokens, atoms, molecules, organisms, templates, pages) with React, TypeScript, CSS Modules and Storybook, including WCAG 2.2 accessibility, healthcare and older-adult UX, and brand profiles (FDC family-doctor clinic and nursing home in Vietnam included). Use whenever the user wants to create a design system, component library, style guide or UI kit; define or theme design tokens or brand colors; add, refactor or review a button, form field, card, header or any reusable component; decide whether something is an atom, molecule or organism; set up Storybook; build a screen or flow from existing components; check how screens actually look in a browser (phones, themes, focus, touch targets); or make UI accessible, elderly-friendly or Vietnamese-language — even if they don't say "atomic design" or "design system".
+description: Builds, extends, and audits UI design systems using Brad Frost's atomic design (design tokens, atoms, molecules, organisms, templates, pages) with React, TypeScript, CSS Modules and Storybook, including WCAG 2.2 accessibility, healthcare and older-adult UX, and brand profiles (FDC family-doctor clinic and nursing home in Vietnam included). Use whenever the user wants to create a design system, component library, style guide or UI kit; define or theme design tokens or brand colors; add, refactor or review a button, form field, card, header or any reusable component; review or audit an existing form, page or screen before it ships (someone else's code included); decide whether something is an atom, molecule or organism; set up Storybook; build a screen or flow from existing components; check how screens actually look in a browser (phones, themes, focus, touch targets); or make UI accessible, elderly-friendly or Vietnamese-language — even if they don't say "atomic design" or "design system".
 ---
 
 # Atomic Design System
@@ -72,19 +72,21 @@ Copy this checklist and work through it:
 
 1. Read the system's tokens, component index (barrel exports / Storybook) and brand profile.
 2. Plan top-down before coding, by name: template → organisms → molecules → atoms. Reuse in that order. List any gaps.
-3. Fill gaps by composing existing parts; if something genuinely new is needed, build it as a recipe in the product (Mode B rules apply) and flag it as a candidate for the core.
+3. Fill gaps by composing existing parts into a recipe in the product (rule 9). A gap that cannot be composed is a new primitive (a skeleton, a toast, a tab bar): in a product repo, never build it as a one-off. Draft a component request for the system from `assets/component-request.template.md` (name, level, props, states, a screenshot of the need), show the draft to the owner before filing it, and meanwhile use the closest existing component with a `TODO` comment at the gap that links the issue once it exists. In the system's own repo, build it through Mode B.
 4. Write copy with `references/content-patterns.md` (plain language, error formula, form patterns) and the brand profile's voice.
-5. Add a page story with realistic data plus at least two stress variations (empty, long names, many items, error, role differences).
+5. Cover the eight states in `references/states-matrix.md` (default, loading, empty, error, success, disabled, long text, slow network): each one reachable by a page story or a URL, each screenshotted, the matrix written in the product's docs. Add the other variations the screen has (many items, role differences).
 6. Review against the checklist below; list the components used and any proposed additions.
+
+In Claude Code, **`/design <screen>`** runs this mode end to end: the plugin's `ui-designer` subagent builds the screen and looks at it in a live browser while it works, a companion pass critiques, hardens and polishes it (see Companion skills), then Mode E measures and `design-review` judges. `/design-setup` prepares a product repo for it once.
 
 ## Mode D — Audit
 
-Run the scripts on the code (`lint-tokens`, `lint-levels`, `contrast` on the token file), then review by reading against: rules 1–9 above, the WCAG table and ARIA patterns in `references/accessibility.md`, and the Definition of Done in `references/governance.md`. Report findings ranked by user impact (blocks a task > causes errors > inconsistency > polish), each with the file/line, the rule, and the concrete fix. For how the UI renders (phones, themes, focus, look), follow with Mode E.
+Run the scripts on the code (`lint-tokens`, `lint-levels`, `contrast` on the token file), then review by reading against: rules 1–9 above, the WCAG table and ARIA patterns in `references/accessibility.md`, and the Definition of Done in `references/governance.md`. Report findings ranked by user impact (blocks a task > causes errors > inconsistency > polish), each with the file/line, the rule, and the concrete fix. Every audit also lists the hard-coded values it found (hex colors, px sizes, font names) with the token that replaces each, even when the person asked about users and not about code: raw values are how a screen drifts off the system. For how the UI renders (phones, themes, focus, look), follow with Mode E.
 
 ## Mode E — Visual review
 
 Code can be on-system and still look wrong or fail on a phone. Render it, measure it, then judge it — `references/visual-review.md` has the loop, severity scale, heuristics and report format.
-1. Build Storybook (or start the app); review the built output.
+1. Build Storybook (or start the app); review the built output. Looking at a dev server in a live browser is for building, not for this review.
 2. Measure in a real browser: `node scripts/shots.mjs --storybook storybook-static --themes <every theme>` (or `--page <file|url>`). It checks sideways scroll, real touch-target size, text size, clipped text, visible focus, story and console errors, and axe, at 320/390/768/1280, and saves screenshots. No browser, no review: never guess instead.
 3. Look at the screenshots and note hierarchy, nesting, emphasis, copy and calm *before* reading the measured report; then merge — measurements win on anything measurable.
 4. Confirm each Blocker and High against its screenshot; score the ten heuristics; check cognitive load.
@@ -99,7 +101,7 @@ In Claude Code the plugin's **`design-review`** subagent runs this loop read-onl
 - [ ] Contrast passes in every theme; focus visible; keyboard path works; labels visible.
 - [ ] Works at 320px, 200% zoom, large-text mode, and with long target-language text — `shots.mjs` reports 0 Blockers in every theme.
 - [ ] Copy follows the content rules and brand voice; one primary action per view.
-- [ ] Stories exist for states and stress cases; page story for screens.
+- [ ] Stories exist for states and stress cases; every screen has its eight-state matrix, each state reachable and screenshotted.
 
 ## Reference index — read only what the task needs
 
@@ -114,6 +116,7 @@ In Claude Code the plugin's **`design-review`** subagent runs this loop read-onl
 | `references/content-patterns.md` | UI copy, error messages, forms, dates/phones/names, healthcare flows |
 | `references/governance.md` | Definition of Done, statuses, versioning, deprecation, contributions |
 | `references/visual-review.md` | Mode E: render-measure-judge loop, severity, heuristics, product-screen taste, report format |
+| `references/states-matrix.md` | Mode C and `/design`: the eight states every screen must show, how to make each reachable, how to screenshot them |
 | `references/brands/<brand>.md` | Work for that brand (e.g. `fdc.md`) |
 
 ## Scripts and assets (Node ≥ 18, no dependencies except Playwright for `shots.mjs`; run, don't read)
@@ -122,15 +125,30 @@ In Claude Code the plugin's **`design-review`** subagent runs this loop read-onl
 |---|---|
 | `node scripts/ramp.mjs '#1C75BC' [--name blue --prefix ns --css\|--json]` | OKLCH 50–950 ramp anchored on the brand hex, with contrast vs white/black per step |
 | `node scripts/contrast.mjs <fg> <bg> [--min 3]` or `--css tokens.css --pairs pairs.json [--scope sel] [--media query] [--layer spec]…` | WCAG contrast; exit 1 on failure |
-| `node scripts/lint-tokens.mjs <dir> [--strict]` | Raw colors/fonts/px and atom margins in CSS; exit 1 on errors |
+| `node scripts/lint-tokens.mjs <dir> [--strict] [--forbid 'globs']` | Raw colors/fonts/px and atom margins in CSS; exit 1 on errors |
 | `node scripts/lint-levels.mjs <dir>` | Upward imports between atomic levels; exit 1 on violations |
 | `node scripts/scaffold.mjs <Name> --level <level> --dir src/components --prefix <ns>` | Component + CSS module + stories + test + index from `assets/component-template/` |
-| `node scripts/shots.mjs --storybook <dir\|url> \| --page <file\|url> [--themes a,b] [--target-min 44] [--filter re]` | Visual review in a real browser: overflow, target size, text size, clipping, focus visibility, axe; report + screenshots; exit 1 on Blockers (needs Playwright; axe-core optional) |
+| `node scripts/shots.mjs --storybook <dir\|url> \| --page <file\|url> [--themes a,b] [--target-min 44] [--filter re] [--shots all] [--wait-until load] [--start "npm run dev"]` | Visual review in a real browser: overflow, target size, text size, clipping, focus visibility, axe; report + screenshots; exit 1 on Blockers (needs Playwright, with its Chromium or the installed Chrome; axe-core optional) |
 | `assets/tokens.template.css`, `assets/contrast-pairs.template.json` | Starting token file (3 tiers, themes, preferences) and the pairs that must pass |
 | `assets/vi-glyph-test.html` | Visual check of Vietnamese stacked diacritics per font and line-height |
+| `assets/component-request.template.md` | The issue a product drafts when the system lacks a component (Mode C step 3) |
 
 Script paths are relative to this skill's directory (`${CLAUDE_SKILL_DIR}` in Claude Code).
 
-## Companion skills
+## Companion skills and precedence
 
-For creative surfaces (a campaign page, a new brand's first landing page), Anthropic's official `frontend-design` skill adds strong guidance on taste and on avoiding the generic AI look. When the two disagree, the brand profile and the rules above win: product screens favor calm, consistent and accessible over bold. Install third-party UI skills only after reading what their scripts download, which hooks they add, and what they send off the machine.
+**Precedence.** When sources disagree, the higher one wins:
+1. the brand's design master, where one exists (FDC: the Claude Design system);
+2. the brand profile (`references/brands/<brand>.md`);
+3. the system's own tokens and components (FDC: fdc-ui);
+4. the rules in this skill;
+5. any third-party skill, plugin or model default.
+
+A third-party skill may point out a problem. It may not change a color, font, radius, spacing step or component, add a styling framework or component kit the system is not built on (no Tailwind, no shadcn in a CSS Modules system), or bring bold art direction to a product screen: clinical and staff screens favor calm, consistent and accessible over expressive. When its advice needs something the system lacks, that is a component request (Mode C step 3), not a local override. Report advice you set aside as "overridden by the brand profile" so the owner can see it.
+
+**Companions.**
+- [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) (optional) adds taste and state coverage on product screens. When it is installed, `/design` runs its `critique`, then `harden`, then `polish` after the build, in its Operate mode, with the precedence rule as the brief. When it is not, the same three passes use this skill's own material: `visual-review.md` §4–§6, `states-matrix.md`, and the review checklist above. Its expressive commands (`bolder`, `overdrive`, `delight`, `colorize`, `animate`, `live`, `generate`) are not for product screens.
+- Anthropic's official `frontend-design` skill helps on creative surfaces (a campaign page, a new brand's first landing page). The same precedence applies.
+- **Playwright MCP** ships with this plugin (`.mcp.json`): a live browser for looking and iterating while building. `shots.mjs` stays the measurement.
+
+Install third-party UI skills only after reading what their scripts download, which hooks they add, and what they send off the machine; the plugin's README records what was found for the two above.

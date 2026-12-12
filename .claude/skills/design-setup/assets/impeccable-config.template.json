@@ -1,0 +1,11 @@
+{
+  "telemetry": false,
+  "updateCheck": false,
+  "hook": { "enabled": false },
+  "detector": {
+    "ignoreValues": [
+      { "rule": "overused-font", "value": "montserrat", "reason": "Brand heading font; the brand profile wins." },
+      { "rule": "overused-font", "value": "be vietnam pro", "reason": "Brand body font; the brand profile wins." }
+    ]
+  }
+}

@@ -16,8 +16,8 @@ Read this for Mode E: whenever UI must be checked as people will see it, not onl
 
 ## 1. The loop
 
-1. **Build what users will see.** `npm run build-storybook` (or start the app). Review the built output, not a dev server that may be mid-reload.
-2. **Measure.** `node scripts/shots.mjs --storybook storybook-static --themes <every theme>`, or `--page <file|url>` for plain pages. Default widths are 320 (equal to 400% zoom on a 1280px screen), 390 (a common phone), 768 and 1280. For staff tools pass `--target-min 24`; for patient and family screens keep 44. It writes `report.md`, `report.json` and screenshots under `visual-review/`. **No browser means no review**: if Playwright is missing, say so and stop. Do not substitute guesses.
+1. **Build what users will see.** `npm run build-storybook` (or start the app). Review the built output, not a dev server that may be mid-reload (the one exception: a product screen whose states exist only as development switches is measured on its dev server, started by `--start`). While building, a live browser on the dev server (Playwright MCP at 375, 768 and 1280: phone, tablet, computer, plus the console) is the fast way to look and fix; that look is part of building, not this review, and whoever built the screen does not review it.
+2. **Measure.** `node scripts/shots.mjs --storybook storybook-static --themes <every theme>`, or `--page <file|url>` for plain pages. Default widths are 320 (equal to 400% zoom on a 1280px screen), 390 (a common phone), 768 and 1280. For staff tools pass `--target-min 24`; for patient and family screens keep 44. A brand profile overrides both (FDC staff tools keep 44 and 16). For a screen, measure every state in its matrix (`states-matrix.md`), not only the default. It writes `report.md`, `report.json` and screenshots under `visual-review/`. **No browser means no review**: if Playwright is missing, say so and stop. Do not substitute guesses.
 3. **Look before you read the numbers.** Open the screenshots of the page stories and the main components at 390 and 1280 in each theme. Write your own observations using §4–§6 *before* opening `report.md`, so the measurements don't narrow what you notice.
 4. **Merge.** On anything measurable (size, overflow, contrast, focus), the measurement wins over the eye. Your eyes cover what scripts cannot: hierarchy, grouping, nesting, emphasis, copy, and whether the screen feels calm.
 5. **Confirm each Blocker and High.** Open its screenshot or re-run with `--filter <story-id> --shots all`, and check it is real: not a story-only artifact, not a deliberately decorative element. Note anything you dismissed and why.
@@ -33,6 +33,7 @@ Read this for Mode E: whenever UI must be checked as people will see it, not onl
 | `text-clip` | text cut off by `overflow: hidden`, ellipsis or a line clamp | Medium |
 | `focus` | Tab to each stop; screenshot it focused and blurred; identical pixels mean nothing visible changed (WCAG 2.4.7) | Blocker |
 | `story` | Storybook render or `play` function failed | Blocker |
+| `load` | the page did not load (refused, timed out, HTTP 4xx or 5xx); it is not measured and gets no screenshot | Blocker |
 | `console` | console errors and uncaught exceptions | High |
 | `axe` | axe-core on the rendered page, contrast included (critical → Blocker, serious → High, moderate → Medium, minor → Nit) | as mapped |
 
@@ -43,7 +44,7 @@ It **cannot** judge hierarchy, nesting, emphasis, reading order versus visual or
 | Level | Meaning | Examples |
 |---|---|---|
 | **Blocker** | Someone cannot finish the task, or a WCAG A/AA failure with no workaround | Sideways scroll at 320px; invisible focus; crowded tiny targets; a broken story; "Tiếp tục" hidden under the keyboard |
-| **High** | The task is slower or error-prone for the real audience | 36px buttons for 60+ patients; serious axe issues; error links 23px tall; console errors |
+| **High** | The task is slower or error-prone for the real audience | 36px buttons for 60+ patients; serious axe issues; error links 23px tall; console errors; a state of the screen's matrix that cannot be reached or was never rendered |
 | **Medium** | Inconsistent, off-system, or harder to understand | 14px status text; two primary buttons; clipped names; card-in-card nesting |
 | **Nit** | Polish | Uneven gaps; icon slightly off-center |
 
@@ -122,6 +123,6 @@ Describe the problem in the user's terms ("an older patient cannot tell which ti
 - **Stories are fragments.** Landmark rules (`region`, `landmark-one-main`, `page-has-heading-one`) are switched off for stories and on for pages. Check those on page stories or the real app.
 - **Play functions change state.** A story whose `play` function completes a flow shows the final step. Review the starting state through a story without one.
 - **Line clamps can be deliberate.** A clamped excerpt that links to the full article is fine. A clamped name, price or instruction is not.
-- **Staff vs public.** Use `--target-min 24 --min-font 14` only for trained staff screens; patient and family screens keep 44 and 16.
+- **Staff vs public.** Use `--target-min 24 --min-font 14` only for trained staff screens; patient and family screens keep 44 and 16. A brand profile overrides this (FDC staff tools keep 44 and 16).
 - **Fonts.** Screenshots taken before web fonts load mislead. Story iframes wait for network idle; for a slow app, re-run any finding that looks font-related.
 - **Themes.** Review every theme the product ships (FDC: clinic and nursing-home). One theme passing says nothing about the other.
