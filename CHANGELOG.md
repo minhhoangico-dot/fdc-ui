@@ -2,9 +2,9 @@
 
 Versions follow the FDC Medical Group design system in Claude Design (the master). Every new prop is optional: code written for 2.0 keeps working.
 
-## 3.0.0 — proposal, not released (2026-12-12)
+## 3.0.0 — 2026-12-12
 
-A visual refresh on the same palette: the 2.x look was correct and accessible but read as stark and dated (3px corners everywhere, grey boxes on white, dashed and struck-through unavailable states). No component API changed; apps pick the new look up from the tokens and the bundle. **Not yet in Claude Design:** `design/fdc-medical-group/tokens.json` and the guide here are ahead of the master until the direction is approved; `package.json`, `release.json` and the bundle still say 2.4.0.
+A visual refresh on the same palette: the 2.x look was correct and accessible but read as stark and dated (3px corners everywhere, grey boxes on white, dashed and struck-through unavailable states). No component API changed; apps pick the new look up from the tokens and the bundle. Approved by Minh on 12/12/2026, including the four rule changes listed under "Decisions" below. Major version because every screen looks different, not because code breaks.
 
 What it borrows, and from where: a tinted page with white surfaces instead of shadows (NHS website); strong edges on things you type into, weak or none on containers (NHS, Atlassian); a primary button that looks pressable (NHS's solid lower edge; flat fills weaken that signal for older eyes); one emphasised action per screen (NHS, GOV.UK, Carbon); an unavailable action explained in words, not only greyed (USWDS, GOV.UK).
 
@@ -24,11 +24,15 @@ What it borrows, and from where: a tinted page with white surfaces instead of sh
 - **BookingStep.** From 768px the step is one white card on the page tint (the question keeps its full reading width); on phones it fills the width. The title uses `text-heading`.
 - **Dialog, Combobox list, Header menus** use `shadow-overlay`.
 
-### Decisions to confirm before release
+### Decisions (approved 12/12/2026)
 1. **Unavailable buttons are no longer dashed.** The 2.x guide said "no fill and a dashed edge"; ConfirmationPanel's "never a dashed edge" notes were reworded to match.
 2. **Taken time slots lose the strike-through.** The words "Đã kín", the grey fill and the not-allowed cursor remain.
 3. **Staff work surface is the brand tint, not grey.**
-4. **The brand profile in the skill** (`.claude/skills/atomic-design-system/references/brands/fdc.md`, copied from the plugin repo) still describes 3px corners; it is updated in that repo after approval, then synced here.
+4. **The brand profile in the skill** (`references/brands/fdc.md`) now describes the version 3 shape and surfaces; the same lines were changed in the plugin repo first (branch `v0.4-design-stack`). The rest of the skill is synced after that repo's pull requests merge.
+
+### Checked
+- `npm run check` (323 tests, lints, the contrast matrix with `surface-page` and `text-heading` added, both themes).
+- Every story at 320/390/768/1280px in both themes (484 renders): 0 Blocker, 0 High. The 270 Medium are the 14px metadata lines and 30 clipped hidden or clamped texts; both are the same on 2.4.0.
 
 ## 2.4.0 — 2026-10-30
 

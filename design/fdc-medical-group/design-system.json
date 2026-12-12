@@ -324,10 +324,10 @@
   ],
   "lastChange": {
     "by": "Minh",
-    "at": "2026-10-30T12:20:00Z",
-    "via": "Claude Code · fdc-ui@2.4.0",
-    "note": "v2.4 release: the guide keeps shared principles and component rules only (each app keeps its own workflow, KSK in fdc-ui docs/apps/ksk-nhan-vien.md); new Checkbox, Select, CodeList, FormPartNav; one error look for every field, dark-ink focus on errors, tinted tags and panels with signs, measured sticky bars, NumberField one message line; tokens 2.4 (success-50, danger-50 with status-success-bg, status-error-bg)",
-    "release": "2.4.0"
+    "at": "2026-12-12T03:55:05Z",
+    "via": "Claude Code · fdc-ui@3.0.0",
+    "note": "v3.0 visual refresh, same palette: tinted page with white cards (16px corners, hairline border, soft shadow), 10px controls, pressable primary button, calm disabled and taken states; tokens 3 add surface-page, text-heading, border-card, radius-control, radius-card, shadow-overlay",
+    "release": "3.0.0"
   },
   "layout": "files",
   "libraries": [
