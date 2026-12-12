@@ -65,7 +65,7 @@ Status tags: `alpha`, `beta`, `stable`, `deprecated` (custom tags, shown in the 
 
 Frost: teams that skip templates and pages "build design systems in isolation". Add them:
 - Template stories render layout + slots with placeholder content showing limits (max characters, image ratios).
-- Page stories render the template with realistic fixtures and **variations**: first-time user, many records, long names, error, loading, role differences (patient vs family vs staff). Keep fixtures in `src/fixtures/` or `.storybook/fixtures/`.
+- Page stories render the template with realistic fixtures: **one story per state** of `states-matrix.md` (default, loading, empty, error, success, disabled, long text, slow network), plus the variations the screen has (first-time user, many records, role differences such as patient vs family vs staff). Keep fixtures in `src/fixtures/` or `.storybook/fixtures/`.
 - Page stories carry page-level `play` tests (fill a form, submit, see the error summary).
 - Keep page stories out of the published package.
 

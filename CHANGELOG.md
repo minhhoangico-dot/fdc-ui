@@ -2,6 +2,12 @@
 
 Versions follow the FDC Medical Group design system in Claude Design (the master). Every new prop is optional: code written for 2.0 keeps working.
 
+## Tooling — 2026-12-12 (no package change)
+
+- The skills and agents in `.claude/` are synced from the plugin repo at 0.4.0 (its pull requests 1 and 2 are merged into `main`). `npm run skill:sync` now carries every skill the plugin ships: `atomic-design-system`, plus `design` and `design-setup` and the `ui-designer` agent, which build product screens in app repos. The plugin's browser MCP setting is not copied.
+- New in the main skill: the eight-state matrix (`references/states-matrix.md`), the component request template, `lint-tokens.mjs --forbid` for app repos, and `shots.mjs` options for reviewing one page in several states.
+- `npm run check` and `npm run review:visual` run on the synced scripts.
+
 ## 3.0.0 — 2026-12-12
 
 A visual refresh on the same palette: the 2.x look was correct and accessible but read as stark and dated (3px corners everywhere, grey boxes on white, dashed and struck-through unavailable states). No component API changed; apps pick the new look up from the tokens and the bundle. Approved by Minh on 12/12/2026, including the four rule changes listed under "Decisions" below. Major version because every screen looks different, not because code breaks.
@@ -28,7 +34,7 @@ What it borrows, and from where: a tinted page with white surfaces instead of sh
 1. **Unavailable buttons are no longer dashed.** The 2.x guide said "no fill and a dashed edge"; ConfirmationPanel's "never a dashed edge" notes were reworded to match.
 2. **Taken time slots lose the strike-through.** The words "Đã kín", the grey fill and the not-allowed cursor remain.
 3. **Staff work surface is the brand tint, not grey.**
-4. **The brand profile in the skill** (`references/brands/fdc.md`) now describes the version 3 shape and surfaces; the same lines were changed in the plugin repo first (branch `v0.4-design-stack`). The rest of the skill is synced after that repo's pull requests merge.
+4. **The brand profile in the skill** (`references/brands/fdc.md`) now describes the version 3 shape and surfaces; the same lines were changed in the plugin repo first (branch `v0.4-design-stack`). The rest of the skill was synced the same day, after that repo's pull requests merged (see Tooling above).
 
 ### Checked
 - `npm run check` (323 tests, lints, the contrast matrix with `surface-page` and `text-heading` added, both themes).

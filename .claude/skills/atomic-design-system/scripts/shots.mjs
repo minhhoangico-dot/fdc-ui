@@ -8,16 +8,24 @@
 //   focus        Tab reaches an element whose look does not change         Blocker
 //   console      console errors and uncaught exceptions                    High
 //   story        Storybook render or play function failed                  Blocker
+//   load         the page did not load (refused, timed out, HTTP 4xx/5xx)   Blocker
 //   axe          axe-core violations (critical, serious, moderate, minor)  Blocker / High / Medium / Nit
 // Writes report.json, report.md and screenshots (PNG) to --out; exit 1 when anything
 // reaches --fail-on (default blocker). Needs Playwright (and axe-core for the axe check)
-// resolvable from the project or globally.
+// resolvable from the project or globally. Uses Playwright's Chromium, or the installed Google
+// Chrome when that is not downloaded.
 //
 //   node shots.mjs --storybook storybook-static [--filter re] [--exclude re] [--themes clinic,nursing-home]
 //   node shots.mjs --page page.html [--page https://…] [--themes light,dark]
+//   node shots.mjs --start "npm run dev" --page http://localhost:5173/x?state=loading --page …
 //   options: --out visual-review  --widths 320,390,768,1280  --target-min 44  --min-font 16
 //            --shots findings|all|none  --fail-on blocker|high|medium  --theme-global theme
 //            --theme-attr data-theme  --max-tabs 40  --axe path/to/axe.min.js
+//            --wait-until networkidle|load|domcontentloaded  (load for a state that holds a request open)
+//            --settle 250  (ms to wait after the page loads, before measuring)
+//            --start "<command>"  start a dev server first, wait until the first URL answers, stop it after
+//            --start-timeout 60  seconds to wait for it
+import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -39,6 +47,10 @@ const failOn = opt('fail-on', 'blocker');
 const themeGlobal = opt('theme-global', 'theme');
 const themeAttr = opt('theme-attr', 'data-theme');
 const maxTabs = Number(opt('max-tabs', 40));
+const waitUntil = opt('wait-until', 'networkidle');
+const settle = Number(opt('settle', 250));
+if (!Number.isFinite(settle) || settle < 0) { console.error('FAIL: --settle must be a number of milliseconds, 0 or more.'); process.exit(2); }
+if (!['networkidle', 'load', 'domcontentloaded'].includes(waitUntil)) { console.error(`FAIL: --wait-until must be networkidle, load or domcontentloaded (got "${waitUntil}").`); process.exit(2); }
 const filter = opt('filter') ? new RegExp(opt('filter')) : null;
 const exclude = opt('exclude') ? new RegExp(opt('exclude')) : null;
 const SEVERITIES = ['blocker', 'high', 'medium', 'nit'];
@@ -61,6 +73,32 @@ if (!pw) { console.error('FAIL: Playwright not found. Install it (npm i -D playw
 const axePath = opt('axe') || resolvePath('axe-core/axe.min.js');
 const axeSrc = axePath && existsSync(axePath) ? readFileSync(axePath, 'utf8') : null;
 if (!axeSrc) console.warn('warn: axe-core not found; the axe check is skipped (npm i -D axe-core).');
+
+// ---- optional dev server (--start) -------------------------------------------
+// One command starts the app, measures it and stops it, so the review does not depend on a
+// server someone left running (and works where each shell command is isolated).
+let devServer = null;
+const stopDevServer = () => {
+  if (!devServer || devServer.exitCode !== null) return;
+  try {
+    if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(devServer.pid), '/T', '/F'], { stdio: 'ignore' });
+    else process.kill(-devServer.pid, 'SIGTERM');
+  } catch { /* already gone */ }
+};
+process.on('exit', stopDevServer);
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(130));
+if (opt('start')) {
+  const readyUrl = [opt('storybook'), ...many('page')].find((u) => u && /^https?:/.test(u));
+  if (!readyUrl) { console.error('FAIL: --start needs an http(s) --page or --storybook URL to wait for.'); process.exit(2); }
+  devServer = spawn(opt('start'), { shell: true, stdio: 'ignore', detached: process.platform !== 'win32' });
+  const deadline = Date.now() + Number(opt('start-timeout', 60)) * 1000;
+  let up = false;
+  while (!up && Date.now() < deadline && devServer.exitCode === null) {
+    up = await fetch(readyUrl).then(() => true, () => false);
+    if (!up) await new Promise((r) => setTimeout(r, 300));
+  }
+  if (!up) { console.error(`FAIL: "${opt('start')}" ${devServer.exitCode !== null ? `exited with code ${devServer.exitCode}` : `did not answer at ${readyUrl} in time`}.`); process.exit(2); }
+}
 
 // ---- targets ---------------------------------------------------------------
 const httpServers = [];
@@ -96,10 +134,13 @@ const servers = new Map();
 for (const p of many('page')) {
   let href = p;
   if (!/^https?:/.test(p)) {
-    const file = resolve(p);
+    // A local file may carry a query or hash (page.html?state=loading).
+    const [, path, rest = ''] = p.match(/^([^?#]*)(.*)$/);
+    const file = resolve(path);
+    if (!existsSync(file)) { console.error(`FAIL: ${file} not found.`); process.exit(2); }
     const dir = dirname(file);
     if (!servers.has(dir)) servers.set(dir, await serveDir(dir));
-    href = `${servers.get(dir)}/${basename(file)}`;
+    href = `${servers.get(dir)}/${basename(file)}${rest}`;
   }
   targets.push({ kind: 'page', id: p.replace(/[^\w.-]+/g, '_'), title: p, url: () => href });
 }
@@ -256,7 +297,9 @@ const SB_HOOK = () => {
 mkdirSync(join(out, 'shots'), { recursive: true });
 const findings = [];
 const add = (f) => findings.push(f);
-const browser = await pw.chromium.launch();
+// Playwright's own Chromium first; the installed Google Chrome when that was never downloaded.
+const browser = await pw.chromium.launch().catch(() => pw.chromium.launch({ channel: 'chrome' }).then((b) => { console.warn("note: using the installed Google Chrome (Playwright's Chromium is not downloaded)."); return b; })).catch(() => null);
+if (!browser) { console.error('FAIL: no browser to launch. Run "npx playwright install chromium" or install Google Chrome.'); process.exit(2); }
 const runs = themes.length ? themes : [null];
 let checked = 0;
 
@@ -271,7 +314,17 @@ for (const theme of runs) {
     const errors = [];
     page.on('console', (m) => { if (m.type() === 'error' && !/favicon|fonts\.(googleapis|gstatic)|Failed to load resource/.test(m.text())) errors.push(m.text().slice(0, 240)); });
     page.on('pageerror', (e) => errors.push(String(e).slice(0, 240)));
-    await page.goto(t.url(theme), { waitUntil: 'networkidle' }).catch((e) => errors.push(`navigation: ${e.message.split('\n')[0]}`));
+    // A page that did not load is a Blocker, and nothing on it is measured or photographed:
+    // a screenshot of the browser's error page must never count as evidence of a state.
+    let failed = null;
+    const response = await page.goto(t.url(theme), { waitUntil }).catch((e) => { failed = e.message.split('\n')[0]; return null; });
+    if (!failed && response && response.status() >= 400) failed = `the server answered ${response.status()}`;
+    if (failed) {
+      add({ ...where, width: widths.at(-1), severity: 'blocker', check: 'load', message: `page did not load: ${failed}` });
+      await page.close();
+      process.stdout.write(`FAIL ${theme ? `${theme} ` : ''}${t.title} (did not load)\n`);
+      continue;
+    }
     if (t.kind === 'story') {
       await page.waitForFunction(() => window.__vr.status !== 'pending', null, { timeout: 30000 }).catch(() => {});
       const s = await page.evaluate(() => window.__vr);
@@ -279,7 +332,7 @@ for (const theme of runs) {
     } else if (theme) {
       await page.evaluate(([a, v]) => document.documentElement.setAttribute(a, v), [themeAttr, theme]);
     }
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(settle);
     const slug = `${t.id}${theme ? `--${theme}` : ''}`.slice(0, 120);
     const shotFor = new Set();
 
@@ -353,6 +406,7 @@ for (const theme of runs) {
 }
 await browser.close();
 for (const s of httpServers) s.close();
+stopDevServer();
 
 // ---- report -----------------------------------------------------------------
 // One finding per problem: the same check on the same element in the same theme is merged
