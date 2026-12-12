@@ -1,11 +1,11 @@
 # Button
 
-The action button: 48px tall (44px in the compact staff density), 3px corners, sentence-case label (verb first: "Đặt lịch khám").
+The action button: 48px tall (44px in the compact staff density), 10px corners (`radius-control`; 8px compact), sentence-case label (verb first: "Đặt lịch khám").
 
-- **neutral** (default) is the **secondary** button: white (`surface`) with a 2px `action-secondary-edge` drawn inside (so its size never changes) and `action-secondary-fg` text. Hover fills it with `action-primary-bg`. It never looks unavailable.
-- **primary**: `action-primary-bg` (blue in the clinic theme, orange in the nursing home theme) for the one main action of a screen state. Hover `action-primary-bg-hover`, pressed `action-primary-bg-active`.
+- **neutral** (default) is the **secondary** button: white (`surface`) with a 2px `action-secondary-edge` drawn inside (so its size never changes) and `action-secondary-fg` text. Hover tints it (`surface-selected`); it never turns into the primary button, so a screen keeps one emphasised action (version 3). It never looks unavailable.
+- **primary**: `action-primary-bg` (blue in the clinic theme, orange in the nursing home theme) for the one main action of a screen state, with a 2px darker lower edge drawn inside so it reads as something to press (version 3). Hover `action-primary-bg-hover`, pressed `action-primary-bg-active`.
 - **hotline**: pink (`accent-cta`) only for calling a hotline; pass `href="tel:…"`. It stays pink in both themes.
-- **Unavailable**: no fill, `ink-subtle` text, a 1px dashed `border-control` edge, a not-allowed cursor.
+- **Unavailable** (version 3): a quiet grey fill (`surface-alt`), `text-disabled` words, a 1px light `border` edge, a not-allowed cursor. No brand color and no brand edge, so it is never mistaken for the secondary button.
 
 **One primary button per screen state. An unavailable button always says why.** Pass `disabledReason` ("Chọn một dòng ở trên trước.") instead of a bare `disabled`: the reason shows right next to the button (`body-sm`, `text-muted`), is linked with `aria-describedby`, and the button uses `aria-disabled="true"` so Tab still reaches it and screen readers read the reason; clicks and Enter do nothing.
 

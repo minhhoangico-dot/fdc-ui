@@ -18,7 +18,7 @@ Every panel except the strong success is **pale**: a tint, a sign in a circle be
 
 Pass **`steps`** for a short step line, each with an explicit **state set from a real event**: `{ label, state: 'done' | 'current' | 'todo' | 'failed' }`. Never mark a later step done because an earlier one succeeded: "Đã gửi lên Sở" is not "Sở đã tiếp nhận" until the receipt arrives. Done steps say what happened ("Đã xem lại", "Đã gửi lên Sở", "Sở đã tiếp nhận"), the step being waited for says "Chờ …" ("Chờ gửi", "Chờ Bộ xác nhận"), later steps are plain event names ("Bộ xác nhận").
 - **done**: "✓" before the words, normal weight.
-- **current** is the step being waited for: a small clock before the words, in `status-info-text` on pale panels (white on the strong panel), marked `aria-current="step"`. It is **never drawn with a dashed edge**: in this system a dashed edge means a button that cannot be used.
+- **current** is the step being waited for: a small clock before the words, in `status-info-text` on pale panels (white on the strong panel), marked `aria-current="step"`. It is **never drawn with a dashed or greyed edge**, which would read as unavailable.
 - **todo**: `text-muted` on pale panels; plain white on the strong panel, where grey would not be readable.
 - **failed**: red words after a "!" in a red circle (a white pill on the strong panel). No underline: a wavy red line reads as a spelling mark.
 

@@ -2,6 +2,34 @@
 
 Versions follow the FDC Medical Group design system in Claude Design (the master). Every new prop is optional: code written for 2.0 keeps working.
 
+## 3.0.0 — proposal, not released (2026-12-12)
+
+A visual refresh on the same palette: the 2.x look was correct and accessible but read as stark and dated (3px corners everywhere, grey boxes on white, dashed and struck-through unavailable states). No component API changed; apps pick the new look up from the tokens and the bundle. **Not yet in Claude Design:** `design/fdc-medical-group/tokens.json` and the guide here are ahead of the master until the direction is approved; `package.json`, `release.json` and the bundle still say 2.4.0.
+
+What it borrows, and from where: a tinted page with white surfaces instead of shadows (NHS website); strong edges on things you type into, weak or none on containers (NHS, Atlassian); a primary button that looks pressable (NHS's solid lower edge; flat fills weaken that signal for older eyes); one emphasised action per screen (NHS, GOV.UK, Carbon); an unavailable action explained in words, not only greyed (USWDS, GOV.UK).
+
+### Tokens (version 3)
+- **Shape roles.** New `radius-control` (10px; 8px compact) for everything a finger presses and `radius-card` (16px; 12px compact) for everything that groups content. `radius-sm` (3px) is no longer the default; it stays for keyboard keys and the focus shape of text links.
+- **Page tint.** New palette step `brand-25` (clinic #f5fafe, nursing home #fffaf3) behind the role `surface-page`: the background of SiteLayout and StaffLayout (StaffLayout was grey `surface-alt`). Every text role and control edge is in the contrast matrix on it, in both themes.
+- **Edges and headings.** New roles `border-card` (the hairline round cards, panels and tables, from `brand-200`) and `text-heading` (page titles on patient pages, `brand-800`, 7:1).
+- **Shadows.** `shadow-card` and `shadow-sm` are now short, soft and tinted with the brand, per theme (they were neutral all-round glows); new `shadow-overlay` for dialogs, dropdown lists and menus.
+
+### Components
+- **Button.** Rounded; primary has a 2px darker lower edge drawn inside (pressing drops it); secondary hover is a tint, it no longer turns into the primary button; unavailable is a quiet grey fill with a light edge, **not the dashed edge** (this changes a 2.x rule in the guide, see "Decisions to confirm").
+- **Fields** (TextField, Select, Combobox, DateInput): rounded; the edge darkens under the pointer. Error, read-only and focus rules are unchanged.
+- **RadioGroup, Checkbox.** Tiles are rounded; the chosen tile's 2px edge is drawn by an inset shadow, so the words no longer move by a pixel; option words are weight 500, not 600 (a column of bold options made everything shout); disabled tiles and pills are grey fills, not dashed.
+- **TimeSlotPicker.** Taken slots are quiet grey tiles with "Đã kín": no dashes, no strike-through.
+- **Cards** (ServiceCard, ValueCard, SpecialtyTile, ContactForm, ResultLookupForm, CodeList, FormPartNav, PatientContextBar block): white, `radius-card`, `border-card` hairline, no shadow at rest; a card that is a link takes the brand edge and `shadow-card` under the pointer. CareCard's frame is 2px, not 3px.
+- **DataTable.** Rounded block, pale brand header band (`surface-selected`), rows take the page tint under a real pointer.
+- **BookingStep.** From 768px the step is one white card on the page tint (the question keeps its full reading width); on phones it fills the width. The title uses `text-heading`.
+- **Dialog, Combobox list, Header menus** use `shadow-overlay`.
+
+### Decisions to confirm before release
+1. **Unavailable buttons are no longer dashed.** The 2.x guide said "no fill and a dashed edge"; ConfirmationPanel's "never a dashed edge" notes were reworded to match.
+2. **Taken time slots lose the strike-through.** The words "Đã kín", the grey fill and the not-allowed cursor remain.
+3. **Staff work surface is the brand tint, not grey.**
+4. **The brand profile in the skill** (`.claude/skills/atomic-design-system/references/brands/fdc.md`, copied from the plugin repo) still describes 3px corners; it is updated in that repo after approval, then synced here.
+
 ## 2.4.0 — 2026-10-30
 
 Answers to an outside review of the 2.3 staff screens by ChatGPT and Gemini (business rules first, then looks and phones). Every finding was checked against the code before acting; one was wrong (table cells were already top-aligned) and was not changed. Before release, eight independent reviewers checked the result against each finding, on rendered pages at 320–1280px in both themes and with the keyboard and a screen reader's view (1 Blocker, 11 High, 33 Medium, 38 Nit, and 19 findings only partly fixed); everything they found is fixed below unless listed under "Known and accepted".

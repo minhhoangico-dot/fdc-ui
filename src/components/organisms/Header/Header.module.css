@@ -108,7 +108,11 @@
   text-decoration: none;
   cursor: pointer;
 }
+/* A menu item answers the pointer with a soft tint in the control shape, so the whole 44px target shows, not only
+   a change of text color. */
 .Link:hover {
+  border-radius: var(--radius-control);
+  background: var(--surface-selected);
   color: var(--text-link);
 }
 .Item:where([data-current]) > .Link {
@@ -135,6 +139,8 @@
 }
 .SubLink:hover,
 .SubLink[aria-current='page'] {
+  border-radius: var(--radius-control);
+  background: var(--surface-selected);
   color: var(--text-link);
   text-decoration: underline;
 }
@@ -339,6 +345,10 @@
   .Header:where([data-variant='compact']) .Link {
     inline-size: auto;
     padding-inline: 0;
+  }
+  /* The one-row staff bar has no room for a tinted tile around each item: the text color alone answers the pointer. */
+  .Header:where([data-variant='compact']) .Link:hover {
+    background: none;
   }
   .Header:where([data-variant='compact']) .Sub {
     position: absolute;
