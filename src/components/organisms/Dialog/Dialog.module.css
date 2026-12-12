@@ -4,11 +4,11 @@
   max-block-size: calc(100% - var(--space-30));
   padding: var(--space-30) var(--space-20);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--text-default);
   font-family: var(--font-body);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-overlay);
 }
 .Dialog::backdrop {
   background: color-mix(in srgb, var(--surface-inverse) 70%, transparent);

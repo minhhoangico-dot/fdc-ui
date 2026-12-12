@@ -37,7 +37,7 @@
   outline-offset: var(--focus-ring-offset);
 }
 .Text {
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   color: var(--text-default);
   overflow-wrap: anywhere;

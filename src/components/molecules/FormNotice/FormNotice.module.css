@@ -63,7 +63,7 @@
   padding: var(--space-15) var(--space-20);
   /* Transparent edge: invisible here, drawn in forced-colors mode where the tint is dropped. */
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-card);
   background: var(--notice-bg);
   color: var(--text-default);
   font-size: 1rem;

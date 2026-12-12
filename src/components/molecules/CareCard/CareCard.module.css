@@ -5,8 +5,8 @@
 
   box-sizing: border-box;
   overflow: hidden;
-  border: var(--border-width-heavy) solid var(--care-border);
-  border-radius: var(--radius-sm);
+  border: var(--border-width-strong) solid var(--care-border);
+  border-radius: var(--radius-card);
   background: var(--surface);
   font-family: var(--font-body);
   color: var(--text-default);
@@ -58,7 +58,7 @@
   gap: var(--space-10);
   min-block-size: var(--control-height);
   padding: var(--space-10) var(--space-20);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--status-error-text);
   font-size: 1.25rem;

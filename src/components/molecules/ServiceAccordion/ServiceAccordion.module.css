@@ -18,7 +18,7 @@
   min-block-size: var(--control-height);
   padding: var(--space-10) var(--space-15);
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: var(--action-primary-bg);
   color: var(--text-on-action);
   font-family: var(--font-body);

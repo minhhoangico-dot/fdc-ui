@@ -6,7 +6,7 @@
   z-index: 100;
   min-block-size: var(--target-min);
   padding: var(--space-10) var(--space-20);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text-link);
   font-family: var(--font-body);

@@ -2,8 +2,8 @@
    variant="plain" (inside a card): no edge, no header band; the rows and their dividers only. */
 .DataTable {
   box-sizing: border-box;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
   background: var(--surface);
   font-family: var(--font-body);
   font-size: var(--font-size-body);
@@ -12,7 +12,7 @@
 }
 .Scroller {
   overflow-x: auto;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-card);
 }
 .Scroller:focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring);
@@ -65,8 +65,8 @@
 .Head {
   padding: var(--space-10) var(--space-15);
   /* The pale edge, like every other divider: the strong border-control is for inputs and the chosen option. */
-  border-block-end: 1px solid var(--border);
-  background: var(--surface-alt);
+  border-block-end: 1px solid var(--border-card);
+  background: var(--surface-selected);
   font-weight: 600;
   text-align: start;
   vertical-align: bottom;
@@ -189,6 +189,13 @@ th.Cell > a:first-child:focus-visible {
   padding-inline-end: 0;
 }
 /* Labels exist only on a stacking table and show only on phones. */
+/* A row answers the pointer with the page tint, so the eye keeps its line across a wide table. Only where a real
+   pointer hovers: on touch screens a hover sticks to the last row tapped. */
+@media (hover: hover) {
+  .DataTable:where(:not([data-variant='plain'])) .Row:hover > .Cell {
+    background: var(--surface-page);
+  }
+}
 .StackLabel {
   display: none;
 }

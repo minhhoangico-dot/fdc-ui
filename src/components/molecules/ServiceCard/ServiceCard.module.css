@@ -5,15 +5,19 @@
   align-items: center;
   block-size: 100%;
   padding: var(--space-20);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
   background: var(--surface);
   color: var(--text-default);
   font-family: var(--font-body);
   text-align: center;
   text-decoration: none;
-  transition: box-shadow 0.3s;
+  transition: box-shadow 0.3s, border-color 0.3s;
 }
+/* A card that is a link answers the pointer: the edge takes the brand color and the card lifts. Cards at rest
+   carry no shadow; on the page tint the white fill and the hairline are enough. */
 .ServiceCard:where([data-link]):hover {
+  border-color: var(--border-brand);
   box-shadow: var(--shadow-card);
 }
 .ServiceCard:where([data-link]):focus-visible {

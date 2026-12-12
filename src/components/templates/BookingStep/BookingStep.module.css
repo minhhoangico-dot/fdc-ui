@@ -7,8 +7,22 @@
   max-inline-size: var(--measure);
   margin-inline: auto;
   padding: var(--space-30) var(--space-15);
+  background: var(--surface);
   font-family: var(--font-body);
   color: var(--text-default);
+}
+/* From tablets up the step is one white card on the page tint: one question, one card, nothing else to look at.
+   On phones it fills the width (a card edge would only cost reading room). */
+@media (min-width: 48rem) {
+  .BookingStep {
+    /* The card's padding is added to the reading width, so the question keeps its full measure. */
+    max-inline-size: calc(var(--measure) + 2 * var(--space-40));
+    margin-block: var(--space-30);
+    padding: var(--space-40);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
 }
 .Back {
   box-sizing: border-box;
@@ -49,6 +63,7 @@
   font-size: 1.625rem;
   font-weight: 700;
   line-height: 1.3;
+  color: var(--text-heading);
   text-wrap: balance;
 }
 .Hint {

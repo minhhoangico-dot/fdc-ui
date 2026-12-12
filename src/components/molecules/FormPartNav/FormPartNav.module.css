@@ -17,7 +17,7 @@
   min-block-size: max(var(--control-height), var(--target-min));
   padding: var(--space-5) var(--space-15);
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text-default);
   font: inherit;
@@ -49,8 +49,8 @@
   margin: var(--space-5) 0 0;
   padding: var(--space-5) 0;
   list-style: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
   background: var(--surface);
 }
 .FormPartNav[data-open] .List {

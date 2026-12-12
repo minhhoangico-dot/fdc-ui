@@ -2,7 +2,7 @@
   box-sizing: border-box;
   padding: var(--space-15) var(--space-20);
   border: var(--border-width-heavy) solid var(--status-error-text);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-card);
   background: var(--surface);
   font-family: var(--font-body);
 }

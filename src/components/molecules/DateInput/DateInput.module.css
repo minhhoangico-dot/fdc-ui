@@ -89,13 +89,17 @@
   min-block-size: var(--control-height);
   padding: var(--space-10);
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text-default);
   font-family: var(--font-body);
   font-size: var(--font-size-body);
   text-align: center;
   font-variant-numeric: tabular-nums;
+}
+/* Hover darkens the edge: the box answers the pointer before the click. */
+.Input:hover:not(:disabled, :focus-visible) {
+  border-color: var(--text-default);
 }
 .Input:focus-visible {
   box-sizing: border-box;

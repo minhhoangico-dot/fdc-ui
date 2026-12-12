@@ -75,7 +75,7 @@ export type ConfirmationPanelProps = {
   className?: string;
 };
 
-/** A small clock: the step is being waited for. Drawn in the text color; never a dashed edge, which means an unavailable button. */
+/** A small clock: the step is being waited for. Drawn in the text color; never a dashed or greyed edge, which would read as unavailable. */
 function WaitMark() {
   return (
     <svg className={styles.Clock} viewBox="0 0 16 16" aria-hidden="true" focusable="false">

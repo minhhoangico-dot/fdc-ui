@@ -10,14 +10,16 @@
       "--status-success-text",
       "--status-error-text",
       "--status-info-text",
-      "--status-warning-text"
+      "--status-warning-text",
+      "--text-heading"
     ],
     "bg": [
       "--surface",
       "--surface-alt",
-      "--surface-selected"
+      "--surface-selected",
+      "--surface-page"
     ],
-    "note": "every text role on every surface components may place it on (status-info-text: SaveStatus \"ô chưa lưu\" on the white action bar); status-warning-text: SaveStatus conflict on the white action bar"
+    "note": "every text role on every surface components may place it on (status-info-text: SaveStatus \"ô chưa lưu\" on the white action bar); status-warning-text: SaveStatus conflict on the white action bar; surface-page: the page tint behind cards (version 3); text-heading: page titles"
   },
   {
     "fg": [
@@ -111,7 +113,8 @@
     "fg": "--text-brand",
     "bg": [
       "--surface",
-      "--surface-alt"
+      "--surface-alt",
+      "--surface-page"
     ],
     "min": 3,
     "note": "brand headings 20px bold+ and icons only"
@@ -129,7 +132,8 @@
     ],
     "bg": [
       "--surface",
-      "--surface-alt"
+      "--surface-alt",
+      "--surface-page"
     ],
     "min": 3,
     "note": "control edges, focus ring, bars (WCAG 1.4.11)"

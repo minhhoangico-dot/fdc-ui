@@ -11,7 +11,7 @@
   flex-direction: column;
   gap: var(--space-10);
   padding: var(--space-30) var(--space-20);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-card);
   background: var(--status-success-text);
   color: var(--text-on-action);
   text-align: center;
@@ -163,7 +163,7 @@
 }
 
 /* Step line, e.g. Đã xem lại → Đã gửi lên Sở → Sở đã tiếp nhận → Chờ Bộ xác nhận. Each step has a sign as well as
-   words: done "✓", the step being waited for a small clock in the info color (never a dashed edge, which means an
+   words: done "✓", the step being waited for a small clock in the info color (never a dashed or greyed edge, which would read as an
    unavailable button), failed "!" in a red circle. Each step also starts with its state in words for screen readers.
    Steps still to come are muted where the panel is pale.
    One row with arrows while it fits; when it does not, a list, one step per line, without arrows (the signs and the

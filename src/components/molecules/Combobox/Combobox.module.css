@@ -81,7 +81,7 @@
   min-block-size: var(--control-height);
   padding: var(--space-10) var(--space-40);
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text-default);
   font-family: var(--font-body);
@@ -91,6 +91,10 @@
 }
 .Input::placeholder {
   color: var(--text-placeholder);
+}
+/* Hover darkens the edge: the box answers the pointer before the click. */
+.Input:hover:not(:disabled, :focus-visible) {
+  border-color: var(--text-default);
 }
 .Input:focus-visible {
   box-sizing: border-box;
@@ -201,9 +205,9 @@
   margin: 0;
   padding: var(--space-5) 0;
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-overlay);
 }
 .List {
   max-block-size: 20rem;

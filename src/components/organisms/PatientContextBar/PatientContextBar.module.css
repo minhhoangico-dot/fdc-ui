@@ -9,8 +9,8 @@
 }
 /* Among the page's own blocks (the review page): one light edge all round, like them, and nothing around it. */
 .PatientContextBar:where([data-variant='block']) {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
 }
 /* Sticky from 64rem in either variant, under whatever else sticks above it (StaffLayout measures that as
    --header-space; 0 when the header scrolls away, as it does from 64rem). A block sticks the same way when it is a

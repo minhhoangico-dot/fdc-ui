@@ -3,7 +3,8 @@
   display: flex;
   flex-direction: column;
   min-block-size: 100%;
-  background: var(--surface);
+  /* The faint brand tint: white cards, forms and the header stand out on it without heavy edges or shadows. */
+  background: var(--surface-page);
   color: var(--text-default);
 }
 .Main {

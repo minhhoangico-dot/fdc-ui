@@ -15,7 +15,7 @@ const meta = {
   args: {
     header: staffHeader,
     children: (
-      <section style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', padding: 'var(--space-20)' }}>
+      <section style={{ background: 'var(--surface)', border: '1px solid var(--border-card)', borderRadius: 'var(--radius-card)', padding: 'var(--space-20)' }}>
         <h1 style={{ margin: 0, fontFamily: 'var(--font-heading)' }}>Việc của tôi</h1>
         <p>Nội dung trang nằm trên nền xám; mỗi khối là một mặt trắng có viền, không đổ bóng.</p>
       </section>
@@ -114,7 +114,7 @@ export const RecordForm: Story = {
       />
     ),
     children: (
-      <section style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', padding: 'var(--space-20)', minBlockSize: '150vh' }}>
+      <section style={{ background: 'var(--surface)', border: '1px solid var(--border-card)', borderRadius: 'var(--radius-card)', padding: 'var(--space-20)', minBlockSize: '150vh' }}>
         <h2 style={{ margin: 0, fontFamily: 'var(--font-heading)' }}>4. Thể lực</h2>
         <p>Các ô của phần này nằm ở đây.</p>
       </section>

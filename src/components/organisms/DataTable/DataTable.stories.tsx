@@ -80,7 +80,7 @@ type Lab = (typeof labResults)[number];
  */
 export const Plain: StoryObj<typeof DataTable<Lab>> = {
   render: () => (
-    <section style={{ border: '1px solid var(--border)', borderRadius: 'var(--radius-sm)', padding: 'var(--space-15) var(--space-20)', background: 'var(--surface)' }}>
+    <section style={{ border: '1px solid var(--border-card)', borderRadius: 'var(--radius-card)', padding: 'var(--space-15) var(--space-20)', background: 'var(--surface)' }}>
       <p style={{ margin: '0 0 var(--space-10)', fontWeight: 600 }}>6. Cận lâm sàng</p>
       <DataTable
         variant="plain"

@@ -5,7 +5,8 @@
   align-items: flex-start;
   gap: var(--space-20);
   padding: var(--space-20);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
   background: var(--surface);
   font-family: var(--font-body);
   color: var(--text-default);

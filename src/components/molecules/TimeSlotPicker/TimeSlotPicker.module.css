@@ -78,7 +78,7 @@
   min-block-size: calc(var(--control-height) + var(--space-10));
   padding: var(--space-5) var(--space-10);
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--text-default);
   cursor: pointer;
@@ -92,12 +92,12 @@
 }
 .Time {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .Taken {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--text-muted);
 }
 .Slot:hover:not([data-taken]) {
@@ -115,15 +115,18 @@
   border-color: var(--action-primary-bg);
   background: var(--action-primary-bg);
   color: var(--text-on-action);
+  box-shadow: var(--shadow-sm);
 }
+/* Taken: a quiet grey tile with a light edge, grey digits and the words "Đã kín". The words carry the state; no
+   dashes and no strike-through, which made a full day look like a page of errors. */
 .Slot:where([data-taken]) {
   box-sizing: border-box;
-  border-style: dashed;
+  border-color: var(--border);
   background: var(--surface-alt);
   cursor: not-allowed;
 }
 .Slot:where([data-taken]) .Time {
-  text-decoration: line-through;
+  font-weight: 400;
   color: var(--text-muted);
 }
 /* Error: one message and one red bar for the whole group, as on RadioGroup; the slots keep their normal edge. A red

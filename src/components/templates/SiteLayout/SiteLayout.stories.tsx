@@ -4,7 +4,7 @@ import { SiteLayout } from './SiteLayout';
 
 const Placeholder = () => (
   <div style={{ maxWidth: 'var(--container-max)', margin: '0 auto', padding: 'var(--space-40) var(--space-15)' }}>
-    <div style={{ border: '1px dashed var(--border-control)', padding: 'var(--space-40)', color: 'var(--text-muted)' }}>Nội dung trang</div>
+    <div style={{ border: '1px dashed var(--border-control)', borderRadius: 'var(--radius-card)', padding: 'var(--space-40)', color: 'var(--text-muted)' }}>Nội dung trang</div>
   </div>
 );
 

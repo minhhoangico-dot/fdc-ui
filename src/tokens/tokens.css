@@ -2,6 +2,7 @@
 
 :root,
 [data-theme="clinic"] {
+  --brand-25: #f5fafe;
   --brand-50: #eff8ff;
   --brand-100: #d2e4f2;
   --brand-200: #bfd6e8;
@@ -50,15 +51,18 @@
   --text-link-hover: var(--brand-800);
   --text-brand: var(--brand-600);
   --text-brand-strong: var(--brand-800);
+  --text-heading: var(--brand-800);
   --text-placeholder: var(--ink-soft);
   --text-disabled: var(--ink-subtle);
   --text-on-footer-muted: var(--brand-100);
   --surface-selected: var(--brand-50);
+  --surface-page: var(--brand-25);
   --surface-tint: var(--brand-100);
   --surface-brand: var(--brand-600);
   --surface-footer: var(--brand-700);
   --surface-inverse: var(--ink);
   --border-brand: var(--brand-600);
+  --border-card: var(--brand-200);
   --decor-ring: var(--brand-300);
   --action-primary-bg-active: var(--brand-800);
   --action-secondary-fg: var(--brand-800);
@@ -69,11 +73,13 @@
   --status-warning-border: var(--warning-600);
   --status-warning-text: var(--warning-800);
   --hotline: var(--accent-600);
-  --shadow-card: 0 0 15px rgba(0,0,0,0.15);
-  --shadow-sm: 0 0 3px rgba(0,0,0,0.3);
+  --shadow-card: 0 1px 2px rgba(10,52,90,0.06), 0 6px 20px rgba(10,52,90,0.08);
+  --shadow-sm: 0 1px 2px rgba(10,52,90,0.10);
+  --shadow-overlay: 0 2px 6px rgba(10,52,90,0.08), 0 16px 40px rgba(10,52,90,0.18);
 }
 
 [data-theme="nursing-home"] {
+  --brand-25: #fffaf3;
   --brand-50: #fff7ec;
   --brand-100: #ffeccf;
   --brand-200: #ffdcaa;
@@ -99,15 +105,18 @@
   --text-link-hover: var(--brand-800);
   --text-brand: var(--brand-600);
   --text-brand-strong: var(--brand-800);
+  --text-heading: var(--brand-800);
   --text-placeholder: var(--ink-soft);
   --text-disabled: var(--ink-subtle);
   --text-on-footer-muted: var(--brand-100);
   --surface-selected: var(--brand-50);
+  --surface-page: var(--brand-25);
   --surface-tint: var(--brand-100);
   --surface-brand: var(--brand-600);
   --surface-footer: var(--brand-700);
   --surface-inverse: var(--ink);
   --border-brand: var(--brand-600);
+  --border-card: var(--brand-200);
   --decor-ring: var(--brand-300);
   --action-primary-bg-active: var(--brand-800);
   --action-secondary-fg: var(--brand-800);
@@ -118,6 +127,9 @@
   --status-warning-border: var(--warning-600);
   --status-warning-text: var(--warning-800);
   --hotline: var(--accent-600);
+  --shadow-card: 0 1px 2px rgba(90,40,10,0.06), 0 6px 20px rgba(90,40,10,0.08);
+  --shadow-sm: 0 1px 2px rgba(90,40,10,0.10);
+  --shadow-overlay: 0 2px 6px rgba(90,40,10,0.08), 0 16px 40px rgba(90,40,10,0.18);
 }
 
 :root {
@@ -129,6 +141,8 @@
   --space-40: 2.5rem;
   --space-50: 3.125rem;
   --radius-sm: 3px;
+  --radius-control: 10px;
+  --radius-card: 16px;
   --radius-md: 12px;
   --radius-leaf: 10px;
   --radius-lg: 20px;

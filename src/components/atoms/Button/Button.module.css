@@ -1,11 +1,12 @@
 .Button {
   box-sizing: border-box;
-  /* Secondary (neutral): white with a 2px brand edge drawn inside (box-shadow), so the size never changes. */
+  /* Secondary (neutral): white with a 2px brand edge drawn inside (box-shadow), so the size never changes.
+     Hover tints it; it never turns into the primary button, so the page keeps one emphasised action. */
   --button-bg: var(--surface);
   --button-fg: var(--action-secondary-fg);
   --button-edge: inset 0 0 0 var(--border-width-strong) var(--action-secondary-edge);
-  --button-bg-hover: var(--action-primary-bg);
-  --button-fg-hover: var(--text-on-action);
+  --button-bg-hover: var(--surface-selected);
+  --button-fg-hover: var(--action-secondary-fg);
 
   display: inline-flex;
   align-items: center;
@@ -15,7 +16,7 @@
   min-inline-size: var(--target-min);
   padding: var(--space-10) var(--space-20);
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   background: var(--button-bg);
   color: var(--button-fg);
   box-shadow: var(--button-edge);
@@ -26,19 +27,23 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
+/* Primary: a solid fill with a darker lower edge drawn inside, so it reads as something to press (flat fills
+   weaken that signal for older eyes). The edge is inside the box: the size never changes, and pressing drops it. */
 .Button:where([data-variant='primary']) {
-  --button-edge: none;
+  --button-edge: inset 0 calc(var(--border-width-strong) * -1) 0 var(--action-primary-bg-active);
   --button-bg: var(--action-primary-bg);
   --button-fg: var(--text-on-action);
   --button-bg-hover: var(--action-primary-bg-hover);
+  --button-fg-hover: var(--text-on-action);
 }
 .Button:where([data-variant='hotline']) {
   --button-edge: none;
   --button-bg: var(--hotline-bg);
   --button-fg: var(--text-on-action);
   --button-bg-hover: var(--hotline-bg);
+  --button-fg-hover: var(--text-on-action);
 }
 .Button:where([data-block]) {
   box-sizing: border-box;
@@ -51,14 +56,14 @@
 }
 .Button:where([data-variant='primary']):active:not(:disabled, [aria-disabled='true']) {
   background: var(--action-primary-bg-active);
+  box-shadow: none;
 }
 .Button:is(:disabled, [aria-disabled='true']) {
-  /* Unavailable: no fill and a dashed edge, never mistaken for the white secondary button. */
-  background: transparent;
+  /* Unavailable: a quiet grey fill with a light edge and grey words. No brand color and no brand edge, so it is
+     never mistaken for the white secondary button; the reason sits next to it (disabledReason). */
+  background: var(--surface-alt);
   color: var(--text-disabled);
-  box-shadow: none;
-  outline: 1px dashed var(--border-control);
-  outline-offset: -1px;
+  box-shadow: inset 0 0 0 1px var(--border);
   cursor: not-allowed;
 }
 .Button:focus-visible {
@@ -95,5 +100,9 @@
   .Button {
   box-sizing: border-box;
     border: 1px solid ButtonText;
+  }
+  .Button:is(:disabled, [aria-disabled='true']) {
+    border-color: GrayText;
+    color: GrayText;
   }
 }

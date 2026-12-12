@@ -9,7 +9,7 @@ function CareAdvice() {
     <div style={{ maxWidth: 'var(--measure)', margin: '0 auto', padding: 'var(--space-30) var(--space-15)' }}>
       <Stack gap={30}>
         <div>
-          <h1 style={{ margin: 0 }}>Sốt ở người cao tuổi: khi nào cần đi khám</h1>
+          <h1 style={{ margin: 0, color: 'var(--text-heading)' }}>Sốt ở người cao tuổi: khi nào cần đi khám</h1>
           <p>Người cao tuổi có thể sốt nhẹ hơn người trẻ dù bệnh nặng. Hãy để ý cả những thay đổi khác như ăn ít, mệt hoặc lú lẫn.</p>
         </div>
         <CareCard level="non-urgent" title="Gọi bác sĩ gia đình nếu:">

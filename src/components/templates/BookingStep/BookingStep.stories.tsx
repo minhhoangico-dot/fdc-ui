@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { BookingStep } from './BookingStep';
 
 const Placeholder = ({ label }: { label: string }) => (
-  <div style={{ border: '1px dashed var(--border-control)', padding: 'var(--space-20)', color: 'var(--text-muted)' }}>{label}</div>
+  <div style={{ border: '1px dashed var(--border-control)', borderRadius: 'var(--radius-control)', padding: 'var(--space-20)', color: 'var(--text-muted)' }}>{label}</div>
 );
 
 const meta = {
