@@ -2,7 +2,7 @@
 
 A rounded status label for staff tools: "Cao", "Nhập tay", "Chờ gửi", "Sở đã tiếp nhận". It is text, not a control.
 
-Tags are **tinted fills with no edge**, so a tag never reads as a button or as an unselected filter pill (which is outlined). **No tag is solid.** Every tone except muted starts with a small dot in the text color (hidden from screen readers), so tags differ from buttons even in grayscale. When a long tag wraps, the dot stays on the first line. Text is 500 weight; all tags of a size are the same height.
+Tags are **tinted fills with no edge**, so a tag never reads as a button or as an unselected filter pill (which is outlined). **No tag is solid.** Every tone except muted starts with a small dot in the text color (hidden from screen readers), so tags differ from buttons even in grayscale. When a long tag wraps, the dot stays on the first line. Default text uses weight 500. Desk uses 1rem (16px at the default text size) and weight 700, including small range tags.
 
 | Tone | Looks | Use |
 |---|---|---|

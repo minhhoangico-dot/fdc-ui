@@ -45,3 +45,7 @@ export const OneMessageLineError: Story = {
 export const LongVietnamese: Story = {
   args: { label: 'Họ và tên người bệnh (ghi đầy đủ, có dấu)', defaultValue: 'Tôn Thất Nguyễn Hoàng Phương Quỳnh', hint: 'ẪỄỖẲỰẬ — dấu phải hiển thị đủ' },
 };
+
+export const LabelIcon: Story = {
+  args: { label: 'Họ và tên', lineIcon: 'user', required: true },
+};

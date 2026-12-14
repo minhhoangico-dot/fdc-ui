@@ -47,7 +47,7 @@ Staff tools (FDC Manager, hoso, reception, the nursing home's care records) are 
 **Fields and errors**
 - **An empty field is neutral, not an error.** Show red only when a typed value is wrong, or after the person presses check, review or save and something is still missing.
 - **Nothing moves while the person works.** Field errors and the error summary are set by the press ("Xem lại", "Lưu") and stay until the next press (as on GOV.UK). Nothing above or below a field moves when it is focused, typed into or left, so a click on the next control is never lost. A field with a reserved message line shows the page's error only while it is empty; once something is typed, the line shows the field's own message in the same room.
-- **A measurement says everything in one message line above the box** (NumberField): "Chưa điền" while empty, an example ("ví dụ 78") while focused, nothing once filled and left, the amber "Cao · bình thường 60–100" when outside the normal range, and a red error with its own short words ("Từ 30 đến 250", "Chỉ nhập số", "Chỉ số nguyên", "Chỉ 1 số lẻ"). The unit sits in the box and decimals use a comma ("52,5"); the range is checked when the person leaves the field. The line keeps its room (TextField `reserve`), so the tag never takes the box's width and boxes in a column keep one right edge. Every text a NumberField writes fits one line of a 9rem column, so measurements get at least 9rem: two side by side from a 375px phone, under each other below that.
+- **NumberField keeps one message area** below the input on Desk and above it elsewhere. It shows the current hint, error or amber range flag, wrapping as needed. Keep `messageRow="reserved"` for entry. Use `messageRow="auto"` on saved values to remove empty space. See [NumberField](components/NumberField/README.md).
 - **A group of choices reports its error once** for the whole group: one message and one red bar, not a red box on every option, and no "Chưa chọn" hint.
 - **The error summary stays small on staff forms.** ErrorSummary `layout="inline"`: a short heading with the count, then the fields' short names as links, side by side in rows that wrap, set apart by space (never by dots), each a 44px target. Each field keeps its own short message ("Điền mạch"). It is read once: an alert when it appears, then a group named by its heading. After a press it goes to the top of the space between the bars, so the first fields show under it. Patient forms keep one problem per line.
 - **A value outside the normal range is not an input error.** It gets the `attention` tag ("Cao", "Thấp": amber); red is kept for values that are wrong or missing. Ranges, and whether a very abnormal value needs a confirmation step, are set by a doctor, not by the interface.
@@ -116,8 +116,9 @@ When the installed version exports LineIcon and StaffLayout accepts appearance, 
 `<StaffLayout appearance="desk" header={header}>` for screens that opt in. Leave existing
 screens unchanged until reviewed. Keep theme and density independent. The FDC family
 logo stays intact on white. Preserve the clinic blue or nursing-home orange for the
-main action. Use a single sans family for staff screens (Inter with Vietnamese glyphs
-when available, then Be Vietnam Pro or Segoe UI). Keep public patient typography unchanged.
+main action. The package embeds Vietnamese Inter (400 and 700) in `dist/index.css` for
+compact Desk screens. No external font request is needed. The license ships in
+`dist/licenses/Inter-OFL.txt`. Keep public patient typography unchanged.
 
 - Read in this order: person, task, next action. Keep name, date of birth and record ID together.
   A single selection has a mark and text. Reserve green for completed work, amber for a pending

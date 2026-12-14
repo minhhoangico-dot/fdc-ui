@@ -7,10 +7,14 @@
   font-family: var(--font-body);
 }
 .Label {
+  overflow-wrap: anywhere;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.4;
   color: var(--text-default);
+}
+.LabelIcon {
+  margin-inline-end: var(--space-5);
 }
 .HiddenLabel {
   box-sizing: border-box;
@@ -25,6 +29,7 @@
   color: var(--status-error-text);
 }
 .Hint {
+  overflow-wrap: anywhere;
   font-size: 1rem;
   line-height: 1.4;
   color: var(--text-muted);
@@ -60,6 +65,7 @@
   line-height: 1;
 }
 .ErrorText {
+  overflow-wrap: anywhere;
   min-inline-size: 0;
 }
 
@@ -74,15 +80,23 @@
   font-size: 1rem;
   line-height: 1.4;
 }
+.Message[hidden] {
+  display: none;
+}
+/* Desk keeps the label adjacent to the input, including when a message is present. */
+[data-appearance='desk'] .Message {
+  order: 1;
+}
 .Message > * {
   grid-area: 1 / 1;
   min-inline-size: 0;
 }
 .Reserve {
+  overflow-wrap: anywhere;
   visibility: hidden;
   color: var(--text-muted);
 }
-.Reserve::before {
+.Reserve:where([data-text])::before {
   content: attr(data-text);
 }
 /* An error copy has the error's shape: the sign, then bold words. */
@@ -160,6 +174,7 @@ textarea.Input {
   border-color: var(--focus-ring);
 }
 .Input:disabled {
+  opacity: 1;
   background: var(--surface-alt);
   color: var(--text-disabled);
 }
@@ -205,4 +220,20 @@ textarea.Input {
 }
 [data-appearance='desk'] .Input {
   font-variant-numeric: tabular-nums;
+}
+
+/* Leave room for three digits and mmHg in a 7rem Desk column. */
+[data-appearance='desk'] .TextField:where([data-unit]) .Box {
+  container-type: inline-size;
+}
+@container (max-width: 9rem) {
+  [data-appearance='desk'] .TextField:where([data-unit]) .Unit {
+    inset-inline-end: var(--space-5);
+  }
+  [data-appearance='desk'] .TextField:where([data-unit]) .Input {
+    padding-inline-end: calc(var(--unit-space) - var(--space-10));
+  }
+  [data-appearance='desk'] .TextField:where([data-unit]:not([data-icon])) .Input {
+    padding-inline-start: var(--space-10);
+  }
 }

@@ -20,6 +20,12 @@
     row-gap: 0;
     margin-block-end: calc(var(--space-20) * -1);
   }
+  /* Move the whole row together, even with a mix of number and text fields. */
+  [data-appearance='desk'] .FieldRow:has(> [data-message]) {
+    --field-control-row: 2;
+    --field-hint-row: 3;
+    --field-error-row: 4;
+  }
   /* FIELDS */
   .FieldRow > :is([data-component='TextField'], [data-component='Combobox'], [data-component='Select']) {
     display: grid;
@@ -33,15 +39,15 @@
     grid-row: 1;
   }
   .FieldRow > :is([data-component='TextField'], [data-component='Combobox'], [data-component='Select']) > [data-part='hint'] {
-    grid-row: 2;
+    grid-row: var(--field-hint-row, 2);
     align-self: start;
   }
   .FieldRow > :is([data-component='TextField'], [data-component='Combobox'], [data-component='Select']) > [data-part='error'] {
-    grid-row: 3;
+    grid-row: var(--field-error-row, 3);
     align-self: start;
   }
   .FieldRow > :is([data-component='TextField'], [data-component='Combobox'], [data-component='Select']) > [data-part='control'] {
-    grid-row: 4;
+    grid-row: var(--field-control-row, 4);
     align-self: start;
   }
 }

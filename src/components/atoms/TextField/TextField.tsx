@@ -7,17 +7,18 @@ import {
   type ReactNode,
 } from 'react';
 import { cx } from '../../../utils/cx';
-import { Icon } from '../Icon';
-import type { IconName } from '../Icon';
+import { Icon, LineIcon, type IconName, type LineIconName } from '../Icon';
 import { VisuallyHidden } from '../VisuallyHidden';
 import styles from './TextField.module.css';
 
-/** A text the message line keeps room for: a hint, or an error (drawn with its "!" sign). */
-export type TextFieldReserve = string | { error: string };
+/* A hidden measurement can match a wrapping, formatted message such as a range flag. */
+export type TextFieldReserve = string | { error: string } | { measurement: ReactNode };
 
 export type TextFieldProps = {
   /** Visible label. Always pass one; placeholders never replace it. */
   label: string;
+  /** Decorative outline icon before the label. The existing icon prop stays inside the control. */
+  lineIcon?: LineIconName;
   /** Hide the label visually (still read by screen readers) only when a visible heading already names the field. */
   hideLabel?: boolean;
   /** Help text between the label and the field. Usually a string; NumberField passes its "Cao" tag line. */
@@ -27,12 +28,12 @@ export type TextFieldProps = {
   /** Screen-reader prefix before the error. Default "Lỗi:". */
   errorPrefix?: string;
   /**
-   * One stable message line above the box, for a field whose help changes while the person works in it
+   * One message area for a field whose help changes while the person works in it
    * (NumberField). Setting it, even to [], puts the error in the hint's place instead of a line of its own, and the
    * line keeps the room of the tallest text listed here (and at least one line), so the box never moves when the
-   * hint, a tag or an error comes or goes. The texts are drawn hidden from CSS, so they are not in the page text.
+   * hint, a tag or an error comes or goes. Use 'auto' to collapse an empty area.
    */
-  reserve?: TextFieldReserve[];
+  reserve?: TextFieldReserve[] | 'auto';
   /** Leading icon (the nursing home's icon-led fields). */
   icon?: IconName;
   /** Unit shown inside the box on the right ("kg", "lần/phút"), and read after the label. */
@@ -52,7 +53,7 @@ export type TextFieldProps = {
 
 /** A labeled input or textarea with hint and error, for every FDC form. The consumer owns the value and validation. */
 export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, TextFieldProps>(function TextField(
-  { label, hideLabel, hint, error, errorPrefix = 'Lỗi:', reserve, icon, unit, after, multiline, rows = 4, type = 'text', id, required, className, ...rest },
+  { label, lineIcon, hideLabel, hint, error, errorPrefix = 'Lỗi:', reserve, icon, unit, after, multiline, rows = 4, type = 'text', id, required, className, ...rest },
   ref,
 ) {
   const autoId = useId();
@@ -64,7 +65,7 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
   const hintId = showHint ? `${inputId}-hint` : undefined;
   const errorId = error ? `${inputId}-error` : undefined;
   const unitId = unit ? `${inputId}-unit` : undefined;
-  const describedBy = [unitId, hintId, errorId].filter(Boolean).join(' ') || undefined;
+  const describedBy = [rest['aria-describedby'], unitId, hintId, errorId].filter(Boolean).join(' ') || undefined;
   const common = {
     ...rest,
     id: inputId,
@@ -99,6 +100,7 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
       style={unit ? ({ '--unit-space': `calc(${unit.length}ch + var(--space-30))` } as React.CSSProperties) : undefined}
     >
       <label className={hideLabel ? styles.HiddenLabel : styles.Label} htmlFor={inputId} data-part="label">
+        {lineIcon ? <LineIcon name={lineIcon} className={styles.LabelIcon} /> : null}
         {label}
         {required ? (
           <span className={styles.Required} aria-hidden="true">
@@ -107,9 +109,7 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
         ) : null}
       </label>
       {oneLine ? (
-        // Every text the line may show sits in one grid cell; only the current one is visible, so the cell (and the
-        // box under it) keeps the height of the tallest.
-        <span className={styles.Message} data-part="hint">
+        <span className={styles.Message} data-part="hint" hidden={reserve === 'auto' && !error && !showHint}>
           {error ? (
             <span id={errorId} className={styles.Error}>
               {errorText}
@@ -119,9 +119,11 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
               {hint}
             </span>
           ) : null}
-          {reserve.map((r, i) =>
+          {reserve !== 'auto' && reserve.map((r, i) =>
             typeof r === 'string' ? (
               <span key={i} className={styles.Reserve} aria-hidden="true" data-text={r} />
+            ) : 'measurement' in r ? (
+              <span key={i} className={styles.Reserve} aria-hidden="true">{r.measurement}</span>
             ) : (
               <span key={i} className={cx(styles.Reserve, styles.ReserveError)} aria-hidden="true" data-text={r.error} />
             ),

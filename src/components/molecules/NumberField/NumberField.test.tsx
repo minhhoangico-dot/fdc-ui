@@ -206,3 +206,61 @@ describe('NumberField one message line', () => {
     expect(input).toHaveAccessibleDescription(exactly('Lỗi: Kiểm tra lại'));
   });
 });
+
+describe('NumberField messageRow', () => {
+  it('collapses empty auto rows and links hints, flags and errors to the same input', async () => {
+    const user = userEvent.setup();
+    render(
+      <NumberField label="Mạch" lineIcon="pulse" messageRow="auto" unit="l/p"
+        defaultValue="78" max={250} normalRange={[60, 100]} example="80" />
+    );
+    const input = screen.getByRole('textbox', { name: 'Mạch' });
+    expect(screen.getByText('Mạch').querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    expect(messageLine(input)).not.toBeVisible();
+    expect(input).toHaveAccessibleDescription('l/p');
+    await user.click(input);
+    expect(input).toHaveAccessibleDescription(exactly('l/p ví dụ 80'));
+    await user.clear(input);
+    await user.type(input, '112');
+    expect(input).toHaveAccessibleDescription('l/p Cao · bình thường 60–100');
+    await user.clear(input);
+    await user.type(input, '300');
+    await user.tab();
+    expect(input).toHaveAccessibleDescription(exactly('l/p Lỗi: Tối đa 250'));
+    await user.clear(input);
+    await user.type(input, '75');
+    await user.tab();
+    expect(messageLine(input)).not.toBeVisible();
+    expect(input).toHaveAccessibleDescription('l/p');
+  });
+
+  it('lets a blank hint collapse in auto mode without hiding page errors', () => {
+    const { rerender } = render(<NumberField label="Mạch" hint="" messageRow="auto" />);
+    const input = screen.getByRole('textbox');
+    expect(messageLine(input)).not.toBeVisible();
+    expect(input).not.toHaveAttribute('aria-describedby');
+    rerender(<NumberField label="Mạch" hint="" error="Điền mạch" messageRow="auto" />);
+    expect(input).toHaveAccessibleDescription('Lỗi: Điền mạch');
+    expect(messageLine(input)).toBeVisible();
+    rerender(<NumberField label="Mạch" hint="" messageRow="reserved" />);
+    expect(messageLine(input)).toBeVisible();
+  });
+
+  it('preserves the saved text on focus and blur, including its external description', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <span id="source">Đã lưu</span>
+        <NumberField label="Cân nặng" readOnly defaultValue="52.5" decimals={1} unit="kg"
+          aria-describedby="source" example="50" messageRow="auto" />
+      </>
+    );
+    const input = screen.getByRole('textbox');
+    await user.tab();
+    expect(input).toHaveFocus();
+    expect(messageLine(input)).not.toBeVisible();
+    expect(input).toHaveAccessibleDescription('Đã lưu kg');
+    await user.tab();
+    expect(input).toHaveValue('52.5');
+  });
+});

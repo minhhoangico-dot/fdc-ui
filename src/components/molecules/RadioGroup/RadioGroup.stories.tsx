@@ -99,3 +99,18 @@ export const FilterPills: Story = {
   },
   parameters: { density: 'compact' },
 };
+
+export const DeskPayer: Story = {
+  decorators: [(Story) => <div data-density="compact" data-appearance="desk"><Story /></div>],
+  args: {
+    label: 'Đối tượng thanh toán',
+    name: 'payer',
+    layout: 'row',
+    density: 'compact',
+    defaultValue: 'self',
+    options: [
+      { value: 'self', label: 'Viện phí', lineIcon: 'card' },
+      { value: 'insured', label: 'BHYT', lineIcon: 'shield' },
+    ],
+  },
+};

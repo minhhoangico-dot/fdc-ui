@@ -136,3 +136,21 @@ describe('RadioGroup v2.4 pills', () => {
   });
 });
 
+
+it('keeps the payer name and keyboard navigation when a line icon is selected', async () => {
+  const user = userEvent.setup();
+  render(
+    <RadioGroup name="payer" label="Đối tượng" options={[
+      { value: 'self', label: 'Viện phí', lineIcon: 'card' },
+      { value: 'insured', label: 'BHYT', lineIcon: 'shield', description: 'Tra thẻ' },
+    ]} />
+  );
+  const icon = screen.getByText('Viện phí').querySelector('svg')!;
+  expect(icon).toHaveAttribute('aria-hidden', 'true');
+  await user.click(icon);
+  expect(screen.getByRole('radio', { name: 'Viện phí' })).toBeChecked();
+  await user.keyboard('{ArrowRight}');
+  const insured = screen.getByRole('radio', { name: 'BHYT' });
+  expect(insured).toBeChecked();
+  expect(insured).toHaveAccessibleDescription('Tra thẻ');
+});

@@ -83,8 +83,7 @@ export const SavedOutsideNormal: Story = {
 
 /**
  * The blood pressure pair in its narrowest columns, 9rem each (a 375px phone; below that the two go under each other,
- * as on the entry page): "145" and "45" show whole beside "mmHg"; there is no room for the range, so the line shows
- * the tag alone.
+ * as on the entry page): "145" and "45" show whole beside "mmHg"; the normal range wraps below the tag.
  */
 export const SavedOutsideNormalNarrow: Story = {
   parameters: { maxWidth: 'calc(18rem + var(--space-20))' },
@@ -100,12 +99,7 @@ export const SavedOutsideNormalNarrow: Story = {
   ),
 };
 
-/**
- * Every text the field writes itself fits one line of a 9rem column (144px), the narrowest the pair gets on a phone
- * (side by side while each gets 9rem, under each other below that, as on the entry page): "Chưa điền", "ví dụ 120",
- * "Từ 30 đến 200", "Chỉ nhập số", "Chỉ số nguyên". Typing 250 in Tâm trương and leaving shows its error in the line the
- * hint had: one line, and neither box moves.
- */
+/** A narrow field reserves space for the wrapped reference range and the validation message. */
 export const OneLineInNarrowColumns: Story = {
   parameters: { maxWidth: 'calc(18rem + var(--space-20))' },
   render: () => (
@@ -124,12 +118,12 @@ export const OneLineInNarrowColumns: Story = {
     const line = (input: HTMLElement) => input.closest('[data-component="TextField"]')!.querySelector('[data-part="hint"]')!;
     const tops = () => inputs.map((i) => i.getBoundingClientRect().top);
     const before = tops();
-    // One line: the line is no taller than its line height.
-    for (const input of inputs) await expect(line(input).getBoundingClientRect().height).toBeLessThan(1.5 * parseFloat(getComputedStyle(line(input)).lineHeight));
+    const beforeMessages = inputs.map((input) => line(input).getBoundingClientRect().height);
     await userEvent.type(inputs[1], '250');
     await userEvent.tab();
     await expect(canvas.getByText('Từ 30 đến 200')).toBeInTheDocument();
     await expect(tops()).toEqual(before);
+    await expect(inputs.map((input) => line(input).getBoundingClientRect().height)).toEqual(beforeMessages);
   },
 };
 
@@ -170,5 +164,48 @@ export const Vitals: Story = {
       <NumberField label="Huyết áp tâm thu" unit="mmHg" example="120" min={50} max={300} normalRange={[90, 139]} defaultValue="145" />
       <NumberField label="Huyết áp tâm trương" unit="mmHg" example="80" min={30} max={200} normalRange={[60, 89]} defaultValue="90" />
     </FieldRow>
+  ),
+};
+
+/** Keep the next action stationary while the user enters and corrects a value. */
+export const DeskNarrow: Story = {
+  parameters: { maxWidth: '7rem' },
+  args: { ...diastolic, label: 'Huyết áp tâm trương', lineIcon: 'pressure', defaultValue: '80' },
+  decorators: [(Story) => <div data-density="compact" data-appearance="desk"><Story /></div>],
+  render: (args) => (
+    <>
+      <NumberField {...args} />
+      <button type="button" style={{ minHeight: 'var(--target-min)', font: 'inherit', fontSize: '1rem' }}>Ô tiếp theo</button>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('textbox', { name: 'Huyết áp tâm trương' });
+    const next = canvas.getByRole('button');
+    const top = next.getBoundingClientRect().top;
+    await userEvent.clear(input);
+    await userEvent.type(input, '95');
+    await expect(canvas.getByText('Cao')).toBeVisible();
+    await expect(next.getBoundingClientRect().top).toBe(top);
+    await userEvent.clear(input);
+    await userEvent.type(input, '250');
+    await expect(input.scrollWidth).toBeLessThanOrEqual(input.clientWidth);
+    await userEvent.click(next);
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    await expect(next.getBoundingClientRect().top).toBe(top);
+  },
+};
+
+/** A compact summary of previously saved measurements. */
+export const DeskSaved: Story = {
+  parameters: { maxWidth: '36rem' },
+  render: () => (
+    <div data-appearance="desk" data-density="compact">
+      <FieldRow minColumn="9rem">
+        <NumberField readOnly messageRow="auto" label="Nhiệt độ" lineIcon="thermometer" unit="°C" decimals={1} value="36,8" />
+        <NumberField readOnly messageRow="auto" label="Cân nặng" lineIcon="scale" unit="kg" value="54" />
+        <NumberField readOnly messageRow="auto" {...pulse} lineIcon="pulse" value="112" />
+      </FieldRow>
+    </div>
   ),
 };
