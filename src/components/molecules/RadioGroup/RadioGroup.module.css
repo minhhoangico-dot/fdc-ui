@@ -129,6 +129,9 @@
   flex: 1;
   cursor: pointer;
 }
+.OptionIcon {
+  margin-inline-end: var(--space-5);
+}
 .Text::after {
   content: '';
   position: absolute;

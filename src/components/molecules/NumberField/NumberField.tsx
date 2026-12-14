@@ -12,21 +12,22 @@ export type NumberFieldProps = {
   label: string;
   /** Shown inside the box and read after the label: "kg", "lần/phút", "mmHg". */
   unit?: string;
+  /** Keep space for changing messages by default. Auto collapses empty rows and can move later controls. */
+  messageRow?: 'reserved' | 'auto';
   /** Lowest and highest value that can be typed at all; outside it is an error after leaving the field. */
   min?: number;
   max?: number;
   /** Digits allowed after the comma. Default 0 (whole numbers). */
   decimals?: number;
   /**
-   * Normal range: a value outside it gets a word tag in the message line above the box ("Cao · bình thường 60–100",
-   * the range only when it fits), never color alone and never beside the box. It is not an error.
+   * A value outside this range shows a tag and the reference range, independently of input validation.
    */
   normalRange?: [number, number];
   highLabel?: string;
   lowLabel?: string;
   /**
    * A typical value, shown as "ví dụ 78" while the field has focus (empty or typing). Empty and not focused, the line
-   * says "Chưa điền"; filled and left, nothing. The line keeps its room in every state.
+   * says "Chưa điền"; filled and left, nothing.
    */
   example?: string;
   /** Hint when the field is empty and not focused. Default "Chưa điền". Keep it to a word or two (one line). */
@@ -55,14 +56,14 @@ export type NumberFieldProps = {
  * A number with its unit, for measurements and results: "52,5 kg", "78 lần/phút".
  * Accepts a decimal comma or dot, checks the range when the user leaves the field (not while typing),
  * and flags values outside the normal range with a word. An empty field stays neutral: a grey hint, no red.
- * Everything it says is in one message line above the box (hint, "Cao" tag, error), and that line keeps its room
- * whatever it shows, so nothing above or below the field moves while it is focused, typed into or left, and the box
- * always has its column's full width. Every text it writes itself fits one line of a 9rem (144px) column.
+ * Desk puts feedback below the input. Reserved rows measure the possible messages, including wrapped flags.
  */
 export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(function NumberField(
   {
     label,
     unit,
+    messageRow = 'reserved',
+    readOnly,
     min,
     max,
     decimals = 0,
@@ -116,7 +117,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
   };
 
   // Show the field's own error only after the user left it; drop it as soon as the value becomes valid.
-  const ownError = checked !== undefined && problem(number) ? checked : undefined;
+  const ownError = !readOnly && checked !== undefined && problem(number) ? checked : undefined;
   const flag =
     normalRange && number !== null && !Number.isNaN(number) && !problem(number)
       ? number > normalRange[1]
@@ -139,23 +140,26 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
   reserve.push({ error: numberError }, { error: decimalsError });
   if (lastPageError.current) reserve.push({ error: lastPageError.current });
 
-  // One line: the error (TextField puts it in this line), else the tag, else the screen's hint, else the automatic
-  // hint: "ví dụ 78" while the field has focus (the moment it helps), "Chưa điền" while empty and not focused,
-  // nothing once filled and left. Each is short, so the line is one line in a 9rem column (both on a phone).
-  const message = flag ? (
-    <span className={styles.Flag}>
-      <StatusTag tone="attention" size="sm">
-        {flag}
-      </StatusTag>{' '}
-      {normalRange ? (
+  const rangeText = normalRange ? `· bình thường ${fmt(normalRange[0])}–${fmt(normalRange[1])}` : '';
+  function rangeFlag(labelText: string, measuring = false) {
+    // CSS-generated measuring text stays out of text searches and accessible descriptions.
+    return (
+      <span className={styles.Flag}>
+        <StatusTag tone="attention" size="sm">
+          {measuring ? <span className={styles.Measure} data-copy={labelText} /> : labelText}
+        </StatusTag>{' '}
         <span className={styles.Range}>
-          · bình thường {fmt(normalRange[0])}–{fmt(normalRange[1])}
+          {measuring ? <span className={styles.Measure} data-copy={rangeText} /> : rangeText}
         </span>
-      ) : null}
-    </span>
-  ) : (
-    hint ?? (focused && exampleText ? exampleText : !text.trim() ? emptyLabel : undefined)
-  );
+      </span>
+    );
+  }
+
+  if (normalRange && messageRow === 'reserved') {
+    reserve.push({ measurement: rangeFlag(highLabel, true) }, { measurement: rangeFlag(lowLabel, true) });
+  }
+  const automaticHint = focused && !readOnly && exampleText ? exampleText : !text.trim() ? emptyLabel : undefined;
+  const message = flag ? rangeFlag(flag) : hint ?? automaticHint;
 
   return (
     <TextField
@@ -168,7 +172,8 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
       autoComplete="off"
       hint={message}
       error={shownError}
-      reserve={reserve}
+      readOnly={readOnly}
+      reserve={messageRow === 'auto' ? 'auto' : reserve}
       value={text}
       onChange={(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const next = e.target.value;
@@ -185,6 +190,10 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
       onBlur={(e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setFocused(false);
         const n = parseViNumber(e.target.value);
+        if (readOnly) {
+          onBlur?.(e);
+          return;
+        }
         const p = problem(n);
         setChecked(p);
         // Tidy a valid entry into the Vietnamese form: "52.5" becomes "52,5".

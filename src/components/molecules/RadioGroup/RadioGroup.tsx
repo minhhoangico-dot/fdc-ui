@@ -1,11 +1,14 @@
 import { useId, useState, type ReactNode } from 'react';
 import { cx } from '../../../utils/cx';
+import { LineIcon, type LineIconName } from '../../atoms/Icon';
 import { VisuallyHidden } from '../../atoms/VisuallyHidden';
 import styles from './RadioGroup.module.css';
 
 export type RadioOption = {
   value: string;
   label: string;
+  /** Decorative outline icon inside the native label. */
+  lineIcon?: LineIconName;
   /** Optional second line, e.g. what the service includes. */
   description?: ReactNode;
   disabled?: boolean;
@@ -130,6 +133,7 @@ export function RadioGroup({
               />
               <div className={styles.Label}>
                 <label htmlFor={optionId} className={styles.Text}>
+                  {o.lineIcon ? <LineIcon name={o.lineIcon} className={styles.OptionIcon} /> : null}
                   {o.label}
                 </label>
                 {o.description ? (

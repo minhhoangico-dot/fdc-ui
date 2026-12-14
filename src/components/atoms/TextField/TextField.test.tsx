@@ -64,3 +64,12 @@ describe('TextField', () => {
     expect(screen.getByLabelText('Nội dung').tagName).toBe('TEXTAREA');
   });
 });
+
+it('keeps the decorative line icon in the native label and the legacy icon inside the control', async () => {
+  const { container } = render(<TextField label="Họ tên" lineIcon="user" icon="ui-user" required />);
+  const label = container.querySelector('label')!;
+  expect(label.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+  expect(container.querySelector('[data-part="control"] svg')).toHaveAttribute('viewBox', '0 0 1000 1000');
+  await userEvent.click(label);
+  expect(screen.getByRole('textbox', { name: 'Họ tên' })).toHaveFocus();
+});

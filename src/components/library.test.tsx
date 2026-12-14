@@ -11,6 +11,7 @@ const samples: Record<string, JSX.Element> = {
   Avatar: <FDC.Avatar name="Bùi Hiền" />,
   Button: <FDC.Button>Gửi</FDC.Button>,
   Icon: <FDC.Icon name="phone" title="Gọi" />,
+  LineIcon: <FDC.LineIcon name="pulse" title="Mạch" />,
   TextField: <FDC.TextField label="Họ và tên" />,
   TextLink: <FDC.TextLink href="#" />,
   StatusTag: <FDC.StatusTag tone="info">Chờ gửi</FDC.StatusTag>,

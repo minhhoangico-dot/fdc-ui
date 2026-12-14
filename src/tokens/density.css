@@ -14,15 +14,30 @@
   --radius-card: 12px;
 }
 
+/* Vietnamese and Latin subsets of Inter. Vite embeds both in the library CSS. */
+@font-face {
+  font-family: 'FDC Inter';
+  src: url('../assets/inter/Inter-Regular.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FDC Inter';
+  src: url('../assets/inter/Inter-Bold.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* Staff workstations. Keep this mode separate from generated palette and size tokens. */
 [data-density='compact'][data-appearance='desk'] {
-  --font-body: Inter, "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  --font-body: 'FDC Inter', Inter, "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
   --font-heading: var(--font-body);
   --font-sans: var(--font-body);
   --text-default: #172e47;
   --text-heading: var(--text-default);
   --text-muted: #506680;
   --text-placeholder: var(--text-muted);
+  --text-disabled: var(--text-muted);
   --surface-page: #f2f6fa;
   --surface-alt: #f3f6fa;
   --border: #d9e3ed;

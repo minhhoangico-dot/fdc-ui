@@ -2,6 +2,8 @@
 
 One choice from a short list, shown as large tappable tiles built on native radio buttons.
 
+An option can include a decorative LineIcon before the label, e.g. `{ value: "bhyt", label: "BHYT", lineIcon: "shield" }`. Keep the text label for the accessible name.
+
 Use for short questions such as "Bạn đặt lịch cho ai?" or the service to book (up to about 7 options; longer lists need search or a select). Each tile is at least 48px tall and fully clickable; arrow keys move between options. An option may have a one-line `description`, read as the radio's description. On one-question pages pass `hideLegend` when the page heading already asks the question, or `legendAsHeading` to make the question the page's h1. Pass `id` so an ErrorSummary can link to the first option.
 
 - **`layout="row"`** puts short answers side by side, sharing the width: Không / Có, Loại I–V. The question then reads as a field label (body text, 16px medium), so a form with 25 history questions stays calm. Options never shrink below their own words: on a narrow phone the last ones wrap to a second line instead of cutting "Loại III".
