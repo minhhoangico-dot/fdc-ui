@@ -144,3 +144,13 @@
     padding-inline: var(--space-10);
   }
 }
+
+[data-appearance='desk'] .Name {
+  letter-spacing: var(--desk-tracking);
+}
+[data-appearance='desk'] .Facts {
+  color: var(--text-muted);
+}
+[data-appearance='desk'] .PatientContextBar:where([data-variant='block']) {
+  box-shadow: var(--desk-panel-shadow);
+}

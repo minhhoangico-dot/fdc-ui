@@ -199,3 +199,10 @@ textarea.Input {
   color: var(--text-muted);
   pointer-events: none;
 }
+
+[data-appearance='desk'] .Label {
+  font-weight: 700;
+}
+[data-appearance='desk'] .Input {
+  font-variant-numeric: tabular-nums;
+}

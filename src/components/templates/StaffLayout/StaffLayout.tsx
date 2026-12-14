@@ -27,6 +27,8 @@ export type StaffLayoutProps = {
   actionBarLabel?: string;
   /** Sets the brand theme on the shell. Leave it out to inherit the theme already set on <html> or a parent. */
   theme?: 'clinic' | 'nursing-home';
+  /** Opt in per screen. Omit for the existing staff appearance. */
+  appearance?: 'desk';
   skipLabel?: string;
   className?: string;
 };
@@ -194,6 +196,7 @@ export function StaffLayout({
   shortcuts,
   actionBarLabel = 'Lưu và chuyển bước',
   theme,
+  appearance,
   skipLabel,
   className,
 }: StaffLayoutProps) {
@@ -203,7 +206,7 @@ export function StaffLayout({
   useStickyBarSpace(rootRef, contextRef, actionBarRef);
   useKeyboardFocusInView(rootRef);
   return (
-    <div ref={rootRef} className={cx(styles.StaffLayout, className)} data-theme={theme} data-density="compact" data-component="StaffLayout">
+    <div ref={rootRef} className={cx(styles.StaffLayout, className)} data-theme={theme} data-density="compact" data-appearance={appearance} data-component="StaffLayout">
       <SkipLink label={skipLabel} />
       <Header {...header} variant="compact" />
       {/* No box of its own (display: contents), so a sticky bar inside still sticks for the whole page. */}

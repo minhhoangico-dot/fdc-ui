@@ -79,3 +79,10 @@
     background: CanvasText;
   }
 }
+
+[data-appearance='desk'] .StatusTag {
+  border-radius: var(--desk-tag-radius);
+  padding-block: calc(var(--space-5) / 2);
+  font-size: 0.875rem;
+  font-weight: 700;
+}

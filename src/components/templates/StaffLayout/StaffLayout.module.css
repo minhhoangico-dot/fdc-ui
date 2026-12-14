@@ -118,3 +118,13 @@
 :global(html):has(.ActionBar) {
   scroll-padding-block-end: calc(var(--action-bar-space, 9rem) + var(--space-15));
 }
+
+.StaffLayout[data-appearance='desk'] .ActionBar {
+  box-shadow: var(--desk-bar-shadow);
+}
+.StaffLayout[data-appearance='desk'] .ActionInner {
+  padding-block: var(--space-15);
+}
+.StaffLayout[data-appearance='desk'] .Main :is(h1, h2) {
+  letter-spacing: var(--desk-tracking);
+}

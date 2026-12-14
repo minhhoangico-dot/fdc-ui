@@ -278,3 +278,13 @@
     color: HighlightText;
   }
 }
+
+[data-appearance='desk'] .Legend {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: 700;
+}
+[data-appearance='desk'] .Option:where([data-checked]:not([data-disabled])) .Text {
+  color: var(--text-link);
+  font-weight: 700;
+}

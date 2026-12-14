@@ -130,10 +130,38 @@ This profile and the master guide hold only rules a second app would use unchang
 
 In the master and fdc-ui today (49 components, version 2.4):
 - **Layout:** Stack, Inline, FieldRow (aligned multi-column fields: TextField, NumberField, Combobox, Select).
-- **Atoms:** Button (neutral = white secondary / primary / hotline; `disabledReason`; `iconPosition="end"` for next), TextField (`unit`, `reserve` for one stable message line, errors with a "!" sign, read-only look; `after` deprecated), Select, Checkbox, Icon (24 FDC glyphs), Avatar, TextLink, SkipLink, VisuallyHidden, StatusTag (6 tinted tones incl. `attention`, no edges and none solid, `strong` deprecated; the dot on the first line; `sm`), Kbd.
+- **Atoms:** Button (neutral = white secondary / primary / hotline; `disabledReason`; `iconPosition="end"` for next), TextField (`unit`, `reserve` for one stable message line, errors with a "!" sign, read-only look; `after` deprecated), Select, Checkbox, Icon (24 legacy glyphs), LineIcon (72 outline glyphs in the Desk update), Avatar, TextLink, SkipLink, VisuallyHidden, StatusTag (6 tinted tones incl. `attention`, no edges and none solid, `strong` deprecated; the dot on the first line; `sm`), Kbd.
 - **Molecules:** DateInput, PhoneInput, TimeSlotPicker, RadioGroup (`layout="row"` or `"wrap"`, `density="compact"`, `variant="pills"` for list filters, one error per group), SummaryList (read-only `details` per row), CareCard (non-urgent = group blue, urgent = red, emergency = red + dark with "Gọi 115 ngay"), ConfirmationPanel (`tone` success / pending / error / attention, `emphasis="subtle"` on staff screens, `steps` with explicit states: done ✓, waited-for step with a clock, hidden state words), HotlineCard, WorkingHours, ServiceCard, SpecialtyTile, ValueCard, TestimonialCard, NewsCard, ServiceAccordion, FormNotice (`boxed`, `warning`, type signs); staff: NumberField, Combobox, CodeList, FormPartNav, SaveStatus (incl. `conflict`), Pagination, Breadcrumb.
 - **Organisms:** Header (site: menu with tap/keyboard sub-menus, hotline, hours, CTA; `compact` for staff tools with `tools`, `collapseOnScroll`, `compactBar`), Dialog (`wide`, `scrollBody`), Footer (contacts as text, legal lines), IdleTimeoutDialog, ErrorSummary (`layout="inline"` on staff forms: count heading, short field names as links, no dots, read once), ResultLookupForm, ContactForm; staff: DataTable (row-header link covers the cell, states under the table outside the scroll, one polite live region, Pagination under the rows, `stackBelow="phone"`, `variant="plain"` inside a card), PatientContextBar (facts without dots; nav buttons on the name row from 640px; one-line "Người trước" / "Người sau" on phones).
 - **Templates:** SiteLayout (the only `<main>`), BookingStep, StaffLayout (compact; context, aside, action bar, shortcuts).
 - **Pages (fdc-ui Storybook):** full booking flow (service → who → time → details → check answers → confirmation, with idle timeout) a care-advice page, and three staff pages (Nhân viên); fixtures in `src/fixtures/site.ts` hold both sites' real menus and footers.
 
 Still needed: the nursing-home logo as a file in code (only the clinic logo is in fdc-ui), the results of the staff usability test, doctor-approved normal ranges for vital signs and labs, ImportReview once a real file import exists, and doctor-approved care-advice wording. Nursing-home recipes (ResidentCard, CareScheduleRow, MedicationAdministrationRow, FamilyUpdateCard) stay in the product until the clinic also needs them.
+
+## FDC staff workstations · Desk
+
+When the installed version exports LineIcon and StaffLayout accepts appearance, use
+`<StaffLayout appearance="desk" header={header}>` for screens that opt in. Leave existing
+screens unchanged until reviewed. Keep theme and density independent. The FDC family
+logo stays intact on white. Preserve the clinic blue or nursing-home orange for the
+main action. Use a single sans family for staff screens (Inter with Vietnamese glyphs
+when available, then Be Vietnam Pro or Segoe UI). Keep public patient typography unchanged.
+
+- Read in this order: person, task, next action. Keep name, date of birth and record ID together.
+  A single selection has a mark and text. Reserve green for completed work, amber for a pending
+  check, red for errors and pink for hotline calls. Keep informational readiness blue.
+- For reception show the visit beside vital signs while both fit. Stack on small screens.
+  Show units next to the values. Keep the visit summary and current action in StaffLayout's
+  actionBar. Prefer 44px targets. Test Vietnamese names, zoom, Ctrl shortcuts and focus behind bars.
+- For KSK use DataTable, a single row of filters and search, and text statuses.
+  Verify the same dataset in the original and Desk stories at phone and desktop widths.
+- For new staff work use LineIcon, 24-unit grid, 1.8 stroke, round caps and joins,
+  currentColor. Use 16 for metadata, 20 for controls, 24 for sections. Use
+  `<Button lineIcon="printer" variant="primary">In phiếu</Button>`. Icons next to
+  labels are decorative. Give the button an accessible name if it contains only a glyph.
+  Keep the original Icon API for existing screens. Do not mix families within a toolbar.
+- Clinical symbols: thermometer, scale, pulse, pressure, ruler, oxygen. Keep visible labels
+  and units. Never infer an abnormal reading from a category color. Visit and billing:
+  stethoscope, shield, card, room, queue, printer. Check exports before use.
+- A prototype can illustrate pending, failed and completed states. Required measurements,
+  eligibility and printing behavior come from the approved workflow of the consuming app.
