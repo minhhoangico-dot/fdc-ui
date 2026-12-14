@@ -1,6 +1,6 @@
 import { forwardRef, useId, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 import { cx } from '../../../utils/cx';
-import { Icon } from '../Icon';
+import { Icon, LineIcon, type LineIconName } from '../Icon';
 import type { IconName } from '../Icon';
 import styles from './Button.module.css';
 
@@ -14,6 +14,8 @@ export type ButtonProps = {
   href?: string;
   /** A glyph beside the label. */
   icon?: IconName;
+  /** Outline icon for staff applications. Takes precedence over the legacy icon. */
+  lineIcon?: LineIconName;
   /**
    * Where the icon sits. Default "start". Use "end" for "next" and "forward" actions, so the arrow points the way it
    * goes and sits where the eye ends: "Người sau ›", like "5. Lâm sàng ›" and "Sau ›" elsewhere.
@@ -40,6 +42,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     variant = 'neutral',
     href,
     icon,
+    lineIcon,
     iconPosition = 'start',
     block,
     loading,
@@ -56,7 +59,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 ) {
   const reasonId = useId();
   const classes = cx(styles.Button, className);
-  const glyph = icon ? <Icon name={icon} size={18} /> : null;
+  const glyph = lineIcon ? <LineIcon name={lineIcon} /> : icon ? <Icon name={icon} size={18} /> : null;
   const content = (
     <>
       {iconPosition === 'start' ? glyph : null}

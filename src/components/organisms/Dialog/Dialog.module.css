@@ -88,3 +88,11 @@
   border-block-start: 1px solid var(--border);
   background: var(--surface);
 }
+
+[data-appearance='desk'] .Dialog::backdrop {
+  background: color-mix(in srgb, var(--text-default) 32%, transparent);
+  backdrop-filter: blur(var(--desk-blur));
+}
+[data-appearance='desk'] .Title {
+  letter-spacing: var(--desk-tracking);
+}

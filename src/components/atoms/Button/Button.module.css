@@ -106,3 +106,15 @@
     color: GrayText;
   }
 }
+
+[data-appearance='desk'] .Button {
+  gap: var(--space-10);
+  padding-inline: var(--space-15);
+  font-weight: 700;
+}
+[data-appearance='desk'] .Button:where([data-variant='neutral']) {
+  --button-edge: inset 0 0 0 1px var(--action-secondary-edge);
+}
+[data-appearance='desk'] .Button:where([data-variant='primary']) {
+  --button-edge: var(--shadow-sm);
+}

@@ -13,3 +13,38 @@
   --radius-control: 8px;
   --radius-card: 12px;
 }
+
+/* Staff workstations. Keep this mode separate from generated palette and size tokens. */
+[data-density='compact'][data-appearance='desk'] {
+  --font-body: Inter, "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  --font-heading: var(--font-body);
+  --font-sans: var(--font-body);
+  --text-default: #172e47;
+  --text-heading: var(--text-default);
+  --text-muted: #506680;
+  --text-placeholder: var(--text-muted);
+  --surface-page: #f2f6fa;
+  --surface-alt: #f3f6fa;
+  --border: #d9e3ed;
+  --border-card: var(--border);
+  --border-control: #788da2;
+  --action-secondary-fg: var(--text-default);
+  --action-secondary-edge: var(--border-control);
+  --radius-control: 9px;
+  --radius-card: 16px;
+  --desk-panel-shadow: 0 2px 5px rgba(24, 47, 71, .04);
+  --desk-bar-shadow: 0 -3px 10px rgba(24, 47, 71, .035);
+  --desk-blur: 3px;
+  --desk-tracking: -.025em;
+  --desk-tag-radius: 7px;
+  font-variant-numeric: tabular-nums;
+}
+:where([data-theme='nursing-home']) [data-density='compact'][data-appearance='desk']:not([data-theme='clinic']),
+[data-density='compact'][data-appearance='desk'][data-theme='nursing-home'] {
+  --text-default: #372b25;
+  --text-muted: #69574a;
+  --surface-page: #faf6f0;
+  --surface-alt: #faf6f1;
+  --border: #e9dfd2;
+  --border-control: #958574;
+}

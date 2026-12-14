@@ -110,3 +110,40 @@ This design system in Claude Design is the **master**: change tokens, guidelines
 - **Components flow from code to here.** The components' behavior is code, built and tested in fdc-ui, then published into this system as `components/bundle.js`, so these previews run the same code apps use. Ask for component changes in fdc-ui, then "publish FDC components to Claude Design".
 - **Each release is checkable.** `release.json` here names the fdc-ui version, the tokens version and the sha256 of every published file; the bundle's second line carries the same stamp. After a publish, Claude reads the files back and compares them with the release; a release counts only when every file matches.
 
+## FDC staff workstations · Desk
+
+When the installed version exports LineIcon and StaffLayout accepts appearance, use
+`<StaffLayout appearance="desk" header={header}>` for screens that opt in. Leave existing
+screens unchanged until reviewed. Keep theme and density independent. The FDC family
+logo stays intact on white. Preserve the clinic blue or nursing-home orange for the
+main action. Use a single sans family for staff screens (Inter with Vietnamese glyphs
+when available, then Be Vietnam Pro or Segoe UI). Keep public patient typography unchanged.
+
+- Read in this order: person, task, next action. Keep name, date of birth and record ID together.
+  A single selection has a mark and text. Reserve green for completed work, amber for a pending
+  check, red for errors and pink for hotline calls. Keep informational readiness blue.
+- For reception show the visit beside vital signs while both fit. Stack on small screens.
+  Show units next to the values. Keep the visit summary and current action in StaffLayout's
+  actionBar. Prefer 44px targets. Test Vietnamese names, zoom, Ctrl shortcuts and focus behind bars.
+- For KSK use DataTable, a single row of filters and search, and text statuses.
+  Verify the same dataset in the original and Desk stories at phone and desktop widths.
+- For new staff work use LineIcon, 24-unit grid, 1.8 stroke, round caps and joins,
+  currentColor. Use 16 for metadata, 20 for controls, 24 for sections. Use
+  `<Button lineIcon="printer" variant="primary">In phiếu</Button>`. Icons next to
+  labels are decorative. Give the button an accessible name if it contains only a glyph.
+  Keep the original Icon API for existing screens. Do not mix families within a toolbar.
+- Clinical symbols: thermometer, scale, pulse, pressure, ruler, oxygen. Keep visible labels
+  and units. Never infer an abnormal reading from a category color. Visit and billing:
+  stethoscope, shield, card, room, queue, printer. Check exports before use.
+- A prototype can illustrate pending, failed and completed states. Required measurements,
+  eligibility and printing behavior come from the approved workflow of the consuming app.
+
+### Visual reference
+
+[Download the interactive Desk prototype](../../docs/previews/fdc-desk.html) and open it in a browser.
+The prototype uses synthetic records and runs offline. Use the Tiếp đón menu for the KSK list,
+component examples and searchable SVG library. Bản mẫu opens the different reception scenarios.
+This is a visual reference only. It does not save clinical records or connect to an insurer or printer.
+For the actual React implementation, compare the original record-list story with GiaoDienQuay in
+Storybook and review Atoms/LineIcon/Gallery. The React icon source is
+[the typed catalogue](../../src/components/atoms/Icon/lineIcons.ts).

@@ -21,3 +21,8 @@
   block-size: 100%;
   object-fit: cover;
 }
+
+[data-appearance='desk'] .Avatar {
+  background: var(--surface-selected);
+  color: var(--text-link);
+}

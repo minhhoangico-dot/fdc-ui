@@ -19,6 +19,7 @@ const PAGE_SIZE = 50;
 const BATCH = 'Rạng Đông KSK 2026';
 
 type ListProps = {
+  appearance?: 'desk';
   records?: KskRecord[];
   initialGroup?: string;
   initialQuery?: string;
@@ -43,7 +44,7 @@ function inGroup(value: string) {
   return (r: KskRecord) => !statuses.length || statuses.includes(r.status);
 }
 
-function RecordList({ records = allRecords, initialGroup = 'can-lam', initialQuery = '', failFirstLoad, loading }: ListProps) {
+function RecordList({ appearance, records = allRecords, initialGroup = 'can-lam', initialQuery = '', failFirstLoad, loading }: ListProps) {
   const [group, setGroup] = useState(initialGroup);
   const [query, setQuery] = useState(initialQuery);
   const [page, setPage] = useState(1);
@@ -99,7 +100,7 @@ function RecordList({ records = allRecords, initialGroup = 'can-lam', initialQue
   const batchAction = <Button>Lấy kết quả xét nghiệm cả đợt</Button>;
 
   return (
-    <StaffLayout header={staffHeader}>
+    <StaffLayout header={staffHeader} appearance={appearance}>
       <Breadcrumb items={[{ label: 'Việc của tôi', href: '#' }, { label: BATCH }]} />
       <div className={styles.Heading}>
         <h1 className={styles.Title}>{BATCH}</h1>
@@ -295,3 +296,6 @@ export const DienThoai: Story = { parameters: { viewport: { defaultViewport: 'mo
  * (18/08/1991, CCCD …0011); the birth date and the ID set them apart.
  */
 export const TrungTen: Story = { args: { initialGroup: 'tat-ca', initialQuery: 'pham van nam' } };
+
+/** Compare the opt-in staff presentation against the original with the same records. */
+export const GiaoDienQuay: Story = { args: { appearance: 'desk' } };

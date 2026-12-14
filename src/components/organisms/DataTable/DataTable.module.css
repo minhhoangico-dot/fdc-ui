@@ -285,3 +285,19 @@ th.Cell > a:first-child:focus-visible {
     flex-basis: 7rem;
   }
 }
+
+[data-appearance='desk'] .DataTable:where(:not([data-variant='plain'])) {
+  box-shadow: var(--desk-panel-shadow);
+}
+[data-appearance='desk'] .Head {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+[data-appearance='desk'] .Table tbody tr:focus-within,
+[data-appearance='desk'] .Table tbody tr:hover {
+  background: var(--surface-selected);
+}
+[data-appearance='desk'] th.Cell > a:first-child {
+  font-weight: 700;
+}

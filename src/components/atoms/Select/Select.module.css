@@ -132,3 +132,10 @@
 .Input:disabled + .Chevron {
   color: var(--text-disabled);
 }
+
+[data-appearance='desk'] .Label {
+  font-weight: 700;
+}
+[data-appearance='desk'] .Input {
+  font-variant-numeric: tabular-nums;
+}
