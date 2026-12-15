@@ -49,3 +49,13 @@ export const LongVietnamese: Story = {
 export const LabelIcon: Story = {
   args: { label: 'Họ và tên', lineIcon: 'user', required: true },
 };
+
+export const GrowingNote: Story = {
+  args: {
+    label: 'Ghi chú bàn giao',
+    multiline: true,
+    rows: 2,
+    growToRows: 5,
+    defaultValue: 'Xác nhận số lượng biểu mẫu còn lại.\nBổ sung giấy cho máy in.\nKiểm tra lịch bàn giao ca tiếp theo.',
+  },
+};

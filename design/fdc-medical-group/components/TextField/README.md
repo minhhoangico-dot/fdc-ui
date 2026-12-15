@@ -15,3 +15,11 @@ An array in `reserve` keeps space for the tallest message. TextField measures st
 `after` (a tag beside the box) is deprecated since 2.4: it took the box's width, so a value could be cut off and boxes in a column stopped lining up. Put a tag in the message line instead. It still renders; it goes in 3.0.
 
 `readOnly` (not `disabled`) shows a computed value in place, such as BMI from height and weight: a `surface-alt` fill and the light `border` edge, so it does not look like a field to type in. The text stays `text-default` because it is real data, it can still be focused and copied, and the hint says where the value comes from ("Tự tính từ chiều cao và cân nặng"). `disabled` is unchanged (grey fill, `text-disabled`) and means "not available now".
+
+### Bounded multiline entry
+
+Use `<TextField label="Ghi chú" multiline rows={2} growToRows={5} />` for a short editable note that can wrap.
+The visible height follows the text between two and five lines, then the field scrolls internally.
+It never truncates the value. Omit `growToRows` for the existing manually resizable field.
+Without CSS content sizing the native `rows` and resize handle still work. Keep an explicit
+width on the form column and check the longest translation at your smallest supported viewport.
