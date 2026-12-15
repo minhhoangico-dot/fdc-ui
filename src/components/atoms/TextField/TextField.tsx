@@ -46,6 +46,9 @@ export type TextFieldProps = {
   /** Renders a resizable textarea. */
   multiline?: boolean;
   rows?: number;
+  /** Opt in to content sizing for multiline fields. The cap is at least rows.
+   * Browsers without field-sizing retain the native resizable textarea. */
+  growToRows?: number;
   type?: 'text' | 'tel' | 'email' | 'number' | 'search' | 'password';
   onChange?: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   onBlur?: (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
@@ -53,11 +56,13 @@ export type TextFieldProps = {
 
 /** A labeled input or textarea with hint and error, for every FDC form. The consumer owns the value and validation. */
 export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, TextFieldProps>(function TextField(
-  { label, lineIcon, hideLabel, hint, error, errorPrefix = 'Lỗi:', reserve, icon, unit, after, multiline, rows = 4, type = 'text', id, required, className, ...rest },
+  { label, lineIcon, hideLabel, hint, error, errorPrefix = 'Lỗi:', reserve, icon, unit, after, multiline, rows = 4, growToRows, type = 'text', id, required, className, ...rest },
   ref,
 ) {
   const autoId = useId();
   const inputId = id ?? `fdc-field-${autoId}`;
+  const minRows = Number.isInteger(rows) && rows > 0 ? rows : 4;
+  const grow = multiline && growToRows != null && Number.isInteger(growToRows) && growToRows > 0;
   const oneLine = reserve !== undefined;
   const hasHint = hint != null && hint !== '' && hint !== false;
   // In one message line the error takes the hint's place; otherwise both show, the hint first.
@@ -147,7 +152,17 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
         <div className={styles.Box}>
           {icon ? <Icon name={icon} size={18} className={styles.Icon} /> : null}
           {multiline ? (
-            <textarea {...(common as object)} rows={rows} ref={ref as React.Ref<HTMLTextAreaElement>} />
+            <textarea
+              {...(common as object)}
+              rows={grow ? minRows : rows}
+              ref={ref as React.Ref<HTMLTextAreaElement>}
+              data-grow={grow ? 'true' : undefined}
+              style={grow ? ({
+                ...rest.style,
+                '--field-min-rows': minRows,
+                '--field-max-rows': Math.max(minRows, growToRows),
+              } as React.CSSProperties) : rest.style}
+            />
           ) : (
             <input {...common} type={type} ref={ref as React.Ref<HTMLInputElement>} />
           )}

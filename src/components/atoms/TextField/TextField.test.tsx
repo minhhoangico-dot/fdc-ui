@@ -73,3 +73,20 @@ it('keeps the decorative line icon in the native label and the legacy icon insid
   await userEvent.click(label);
   expect(screen.getByRole('textbox', { name: 'Họ tên' })).toHaveFocus();
 });
+
+it('opts in only on multiline fields and never caps below the minimum', () => {
+  const { rerender } = render(<TextField label="Ghi chú" multiline rows={2} growToRows={5} style={{ width: '90%' }} />);
+  const box = screen.getByRole('textbox', { name: 'Ghi chú' });
+  expect(box).toHaveAttribute('data-grow', 'true');
+  expect(box.style.getPropertyValue('--field-min-rows')).toBe('2');
+  expect(box.style.getPropertyValue('--field-max-rows')).toBe('5');
+  expect(box.style.width).toBe('90%');
+  rerender(<TextField label="Ghi chú" multiline rows={3} growToRows={1} />);
+  expect(box.style.getPropertyValue('--field-max-rows')).toBe('3');
+  rerender(<TextField label="Ghi chú" multiline />);
+  expect(box).not.toHaveAttribute('data-grow');
+  expect(box).toHaveAttribute('rows', '4');
+  rerender(<TextField label="Ghi chú" growToRows={5} />);
+  expect(screen.getByRole('textbox')).not.toHaveAttribute('data-grow');
+  expect(screen.getByRole('textbox')).not.toHaveAttribute('growtorows');
+});

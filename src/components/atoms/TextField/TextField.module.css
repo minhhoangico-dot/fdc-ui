@@ -237,3 +237,16 @@ textarea.Input {
     padding-inline-start: var(--space-10);
   }
 }
+
+/* Grow with actual wrapped lines, including after a paste, a width change or a
+   controlled update. Keep the native rows/resize fallback outside this block. */
+@supports (field-sizing: content) and (height: 1lh) {
+  textarea.Input[data-grow] {
+    --field-inset: calc(2 * var(--space-10) + 2px);
+    field-sizing: content;
+    min-block-size: max(var(--control-height), calc(var(--field-min-rows) * 1lh + var(--field-inset)));
+    max-block-size: max(var(--control-height), calc(var(--field-max-rows) * 1lh + var(--field-inset)));
+    overflow-y: auto;
+    resize: none;
+  }
+}
